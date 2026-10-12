@@ -205,6 +205,20 @@
   },
   "imus": [
     {
+      "chip": "ZeroOne_FPGA_SCH16T",
+      "bus": "SPI:FPGA_SCH16T_K10",
+      "variant": null,
+      "slot": "SPI2/CS:SP2_CS1",
+      "chip_display": "FPGA_SCH16T_K10"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42653",
+      "variant": null,
+      "slot": "SPI3/CS:SP3_CS1",
+      "chip_display": "ICM42653"
+    },
+    {
       "chip": "Invensensev3",
       "bus": "SPI:icm45686_1",
       "variant": null,

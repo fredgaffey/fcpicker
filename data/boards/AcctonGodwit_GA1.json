@@ -208,22 +208,15 @@
       "chip": "Invensensev3",
       "bus": "SPI:icm42688",
       "variant": null,
-      "slot": "SPI2/CS:SP2_CS1",
+      "slot": "INSTANCE:0",
       "chip_display": "ICM42688"
     },
     {
-      "chip": "BMI088",
-      "bus": "SPI:bmi088_a",
+      "chip": "LSM6DSV",
+      "bus": "SPI:lsm6dsv",
       "variant": null,
-      "slot": "SPI3/CS:SP3_CS1",
-      "chip_display": "BMI088"
-    },
-    {
-      "chip": "Invensensev3",
-      "bus": "SPI:icm42688-2",
-      "variant": null,
-      "slot": "SPI1/CS:SP1_CS1",
-      "chip_display": "ICM42688"
+      "slot": "INSTANCE:0",
+      "chip_display": "LSM6DSV"
     }
   ],
   "baros": [

@@ -23,8 +23,9 @@
       "I2C2",
       "I2C1"
     ],
-    "spi_count": 2,
+    "spi_count": 3,
     "spi_buses": [
+      "SPI1",
       "SPI2",
       "SPI3"
     ],
@@ -76,7 +77,7 @@
           "name": "MAVLink2",
           "from_hwdef": false
         },
-        "hint": "TELEM1"
+        "hint": "TELEM1 / CAM2"
       },
       {
         "serial": 2,
@@ -120,11 +121,11 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
+          "id": 2,
+          "name": "MAVLink2",
           "from_hwdef": true
         },
-        "hint": "TELEM2"
+        "hint": "TELEM2 / CAM1"
       },
       {
         "serial": 7,
@@ -136,9 +137,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
         },
         "hint": "ESC Telemetry (RX only)"
       },
@@ -152,9 +153,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
         },
         "hint": "DJI O3/O4"
       }

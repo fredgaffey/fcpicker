@@ -213,6 +213,20 @@
       "variant": null,
       "slot": "SPI4/CS:IMU2_CS",
       "chip_display": "IMU2"
+    },
+    {
+      "chip": "Invensense",
+      "bus": "SPI:mpu6000_1",
+      "variant": null,
+      "slot": "SPI1/CS:IMU1_CS",
+      "chip_display": "MPU6000_1"
+    },
+    {
+      "chip": "Invensense",
+      "bus": "SPI:mpu6000_2",
+      "variant": null,
+      "slot": "SPI4/CS:IMU2_CS",
+      "chip_display": "MPU6000_2"
     }
   ],
   "baros": [

@@ -16,7 +16,7 @@ import {
   type ManufacturerIndex,
 } from "../../src/data";
 import type { Board, Filters } from "../../src/types";
-import { allBoards, board, manufacturerIndex } from "../helpers";
+import { allBoards, board, discontinuedBoards, manufacturerIndex } from "../helpers";
 
 describe("mcuFamilyLabel", () => {
   it("maps known STM32 family prefixes to their display label", () => {
@@ -122,10 +122,13 @@ describe("hasBdshot", () => {
 });
 
 describe("passes", () => {
-  it("lets every board through under DEFAULTS", () => {
+  it("lets every board except the discontinued ones through under DEFAULTS", () => {
     const index = manufacturerIndex();
     const excluded = allBoards().filter((b) => !passes(b, DEFAULTS, index));
-    expect(excluded.map((b) => b.slug)).toEqual([]);
+    // DEFAULTS hides discontinued boards, so those — and only those — are out.
+    expect(excluded.map((b) => b.slug).sort()).toEqual(
+      discontinuedBoards().map((b) => b.slug).sort(),
+    );
   });
 
   it("raising the UART requirement excludes boards below that count", () => {
@@ -150,12 +153,15 @@ describe("passes", () => {
   });
 
   it("includeDiscontinued: false excludes boards marked discontinued in manual", () => {
-    // No board in the current catalog is actually discontinued, so prove the
-    // predicate itself with a synthetic clone rather than skip the behaviour.
     const index: ManufacturerIndex = manufacturerIndex();
+    // Prefer a real discontinued board; fall back to a synthetic clone so the
+    // predicate is still proven if the catalog ever has none.
     const real = board("MatekH743");
-    expect(allBoards().some((b) => b.manual?.discontinued)).toBe(false);
-    const discontinued: Board = { ...real, manual: { ...real.manual!, discontinued: true } };
+    const discontinued: Board =
+      discontinuedBoards()[0] ??
+      ({ ...real, manual: { ...real.manual!, discontinued: true } } as Board);
+
+    expect(discontinued.manual?.discontinued).toBe(true);
     expect(passes(discontinued, DEFAULTS, index)).toBe(false);
     expect(passes(discontinued, { ...DEFAULTS, includeDiscontinued: true }, index)).toBe(true);
   });

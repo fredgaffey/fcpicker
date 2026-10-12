@@ -46,6 +46,20 @@ export function allRangefinders(): Rangefinder[] {
   return rfCache;
 }
 
+/** Boards the selector hides by default, i.e. those marked discontinued. */
+export function discontinuedBoards(): Board[] {
+  return allBoards().filter((b) => b.manual?.discontinued);
+}
+
+/**
+ * Boards visible under DEFAULTS. Derived rather than assumed: the catalog does
+ * contain discontinued entries (ArduPilot drops a hwdef when a board dies), so
+ * a test that expects every board to show is asserting something false.
+ */
+export function defaultVisibleBoards(): Board[] {
+  return allBoards().filter((b) => !b.manual?.discontinued);
+}
+
 export function manufacturerIndex() {
   return buildManufacturerIndex(allManufacturers());
 }

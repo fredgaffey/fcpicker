@@ -2049,9 +2049,9 @@
         "blimp"
       ],
       "docs_url": "https://ardupilot.org/copter/docs/common-intel-aero-overview.html",
-      "repo_url": "https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_Linux/hwdef/aero",
+      "repo_url": null,
       "manual": {
-        "status": "not_started",
+        "status": "partial",
         "manufacturer": "Intel",
         "form_factor": null,
         "mounting": null,
@@ -2061,11 +2061,11 @@
         "connectors": [],
         "images": [],
         "ardupilot_repo_url": null,
-        "discontinued": false,
+        "discontinued": true,
         "imu_count": null,
         "variants": [],
         "documents": [],
-        "notes": null
+        "notes": "ArduPilot removed this board's hwdef from AP_HAL_Linux, so it is no longer a supported build target and the repository link 404s. The Intel Aero platform itself was discontinued by Intel. Kept for people who still have the hardware; the wiki page remains as an archived page."
       }
     },
     {

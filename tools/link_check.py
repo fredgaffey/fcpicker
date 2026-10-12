@@ -191,6 +191,7 @@ def main() -> int:
     dead: list[tuple[str, str, str, str]] = []
     blocked: list[tuple[str, str, str, str]] = []
     tls: list[tuple[str, str, str, str]] = []
+    chain: list[tuple[str, str, str, str]] = []
     known: list[tuple[str, str, str, str]] = []
     ok = 0
 
@@ -208,9 +209,15 @@ def main() -> int:
                 blocked.append((owner, kind, url, err))
             elif kind.startswith("known-unverified"):
                 known.append((owner, kind, url, err or f"HTTP {status}"))
+            elif err == "TLS: incomplete chain":
+                # The server omits its intermediate certificate. Browsers fetch
+                # the missing link themselves (AIA), so a visitor sees a working
+                # page — which is why this must not escalate to an issue the way
+                # an expired certificate does. Recorded, not raised.
+                chain.append((owner, kind, url, err))
             elif err and err.startswith("TLS:"):
-                # The page is there; the certificate is the problem. That is the
-                # vendor's to fix and shows users a security warning, so it is
+                # The page is there; the certificate is the problem. Expired or
+                # self-signed shows the visitor a security warning, so it is
                 # neither a dead link nor something we can route around.
                 tls.append((owner, kind, url, err))
             else:
@@ -219,6 +226,7 @@ def main() -> int:
     if args.markdown:
         print(f"Checked **{len(targets)}** links: {ok} OK, "
               f"**{len(dead)} dead**, {len(tls)} with TLS problems, "
+              f"{len(chain)} with an incomplete certificate chain, "
               f"{len(blocked)} blocked by the host, "
               f"{len(known)} already recorded as unverified.\n")
         if dead:
@@ -239,6 +247,15 @@ def main() -> int:
             for owner, kind, url, why in sorted(tls):
                 print(f"- `{owner}` ({kind}) — {why} — {url}")
             print()
+        if chain:
+            print(f"<details><summary>Incomplete certificate chain ({len(chain)}) "
+                  "— the page loads for visitors, no action needed</summary>\n")
+            print("The server does not send its intermediate certificate. "
+                  "Browsers fetch it themselves, so the page loads normally; "
+                  "only strict non-browser clients object.\n")
+            for owner, kind, url, why in sorted(chain):
+                print(f"- `{owner}` ({kind}) — {why} — {url}")
+            print("\n</details>\n")
         if known:
             print(f"<details><summary>Already recorded as unverified ({len(known)}) "
                   "— documented in data/manufacturers.json, no action needed</summary>\n")
@@ -253,7 +270,8 @@ def main() -> int:
             print("\n</details>")
     else:
         print(f"Checked {len(targets)} links: {ok} OK, {len(dead)} dead, "
-              f"{len(tls)} TLS problems, {len(blocked)} blocked by the host, "
+              f"{len(tls)} TLS problems, {len(chain)} incomplete chains, "
+              f"{len(blocked)} blocked by the host, "
               f"{len(known)} already known unverified.\n")
         for owner, kind, url, why in sorted(tls):
             print(f"  TLS     {owner:28} {kind:26} {why:26} {url}")

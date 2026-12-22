@@ -17,12 +17,16 @@ unreferenced page fails immediately; the existing ones are tracked debt.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 import pytest
 
-WIKI_INDEX = Path.home() / "ardupilot_wiki/common/source/docs/common-autopilots.rst"
+# Same override as tools/build.py: a working clone is often on a feature branch,
+# and checking a fresh catalog against a stale wiki reports pages as missing.
+WIKI_ROOT = Path(os.environ.get("ARDUPILOT_WIKI_ROOT", Path.home() / "ardupilot_wiki"))
+WIKI_INDEX = WIKI_ROOT / "common/source/docs/common-autopilots.rst"
 
 # Pages in the autopilot toctree that do not describe a specific board.
 NOT_A_BOARD = {

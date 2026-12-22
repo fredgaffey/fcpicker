@@ -1,4 +1,4 @@
-const REPO = "freddygaffey/fcpicker";
+const REPO = "ArduPilot/fcpicker";
 
 /**
  * A zero-backend "flag incorrect information" link. Opens a prefilled GitHub

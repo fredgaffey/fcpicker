@@ -118,7 +118,7 @@ and opens an issue if a fresh build would change the catalog.
 ## Conventions
 
 - Prereq for the build script: a clone of ArduPilot at `~/ardupilot` (only the `libraries/AP_HAL_ChibiOS/hwdef/` tree is needed) and optionally `~/ardupilot_wiki` for docs links.
-- `data/fcpicker.sqlite` is gitignored and recreated from scratch on every build (`db_path.unlink()` at the top of `main()`).
+- `data/fcpicker.sqlite` is committed (so contributors can browse the catalog without running the pipeline) and recreated from scratch on every build (`db_path.unlink()` at the top of `main()`).
 
 ## Labeler + AI extraction workflow
 

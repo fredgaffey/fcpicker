@@ -17,7 +17,7 @@ permissions:
   issues: write
 
 env:
-  NOTIFY_USER: freddygaffey
+  NOTIFY_USER: fredgaffey
 
 jobs:
   check:

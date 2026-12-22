@@ -25,7 +25,7 @@ permissions:
 # (e.g. an empty "known" set) and would otherwise open hundreds of issues.
 env:
   MAX_INDIVIDUAL_ISSUES: 25
-  NOTIFY_USER: freddygaffey
+  NOTIFY_USER: fredgaffey
 
 jobs:
   check:

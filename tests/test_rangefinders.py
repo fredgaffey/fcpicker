@@ -17,6 +17,7 @@ because nothing else in the suite needs the raw per-file catalog.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -189,7 +190,10 @@ def test_bundle_is_not_stale(repo_root, tmp_path):
     )
 
 
-ARDUPILOT_WIKI_DOCS = Path.home() / "ardupilot_wiki" / "common" / "source" / "docs"
+ARDUPILOT_WIKI_DOCS = (
+    Path(os.environ.get("ARDUPILOT_WIKI_ROOT", Path.home() / "ardupilot_wiki"))
+    / "common" / "source" / "docs"
+)
 
 needs_wiki = pytest.mark.skipif(
     not ARDUPILOT_WIKI_DOCS.exists(), reason="needs an ardupilot_wiki checkout at ~/ardupilot_wiki"

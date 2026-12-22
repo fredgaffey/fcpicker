@@ -37,5 +37,6 @@
   "CubeGreen-solo": "https://ardupilot.org/copter/docs/common-thecube-overview.html",
   "IFLIGHT_2RAW_H7": "https://ardupilot.org/copter/docs/common-iflight-thunder-H7.html",
   "ReaperF745": "https://ardupilot.org/copter/docs/common-foxeerf745aio.html",
+  "JHEMCUF405WING": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/JHEMCUF405WING/Readme.md",
   "Airvolute-DCS2": "https://ardupilot.org/copter/docs/common-airvolute-DroneCore-Suite.html"
 }

@@ -19,6 +19,7 @@ Re-run after pulling ardupilot_wiki:
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -26,7 +27,9 @@ from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = REPO_ROOT / "data" / "manufacturers.json"
-PARTNERS_RST = Path.home() / "ardupilot_wiki/common/source/docs/common-partners.rst"
+# Same override as tools/build.py.
+WIKI_ROOT = Path(os.environ.get("ARDUPILOT_WIKI_ROOT", Path.home() / "ardupilot_wiki"))
+PARTNERS_RST = WIKI_ROOT / "common/source/docs/common-partners.rst"
 
 # Logo filenames that resemble nothing like the company name. Each was
 # confirmed by fetching the URL and reading the page title.

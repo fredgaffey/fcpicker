@@ -71,12 +71,12 @@ export default function Layout() {
           </p>
           <p className="footer-line footer-contact">
             Spotted an issue?{" "}
-            <a href="https://github.com/freddygaffey/fcpicker" target="_blank" rel="noreferrer">
+            <a href="https://github.com/ArduPilot/fcpicker" target="_blank" rel="noreferrer">
               Source on GitHub
             </a>{" "}
             &middot;{" "}
-            <a href="https://github.com/freddygaffey" target="_blank" rel="noreferrer">
-              @freddygaffey
+            <a href="https://github.com/fredgaffey" target="_blank" rel="noreferrer">
+              @fredgaffey
             </a>{" "}
             &middot;{" "}
             <a href="mailto:fredgaffey08@gmail.com">fredgaffey08@gmail.com</a>

@@ -283,6 +283,6 @@ def test_deploy_script_never_targets_a_personal_fork():
     assert "ArduPilot/fcpicker" in repo_url, (
         f"REPO_URL does not point at ArduPilot/fcpicker: {repo_url!r}"
     )
-    assert "freddygaffey" not in repo_url.lower(), (
+    assert "gaffey" not in repo_url.lower(), (
         f"REPO_URL appears to point at a personal fork: {repo_url!r}"
     )

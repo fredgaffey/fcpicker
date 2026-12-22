@@ -80,6 +80,8 @@ class TestErrorClassification:
         ("[Errno 8] nodename nor servname provided", "DNS: no such host"),
         ("The read operation timed out", "timeout"),
         ("[Errno 61] Connection refused", "connection refused"),
+        ("[Errno 104] Connection reset by peer", link_check.DROPPED),
+        ("Remote end closed connection without response", link_check.DROPPED),
     ])
     def test_real_cause_is_reported(self, message, expected):
         """"URLError" described an expired certificate and a dead host alike.
@@ -98,6 +100,22 @@ class TestErrorClassification:
         expired = link_check._explain(Exception("certificate has expired"))
         chain = link_check._explain(Exception("unable to get local issuer certificate"))
         assert expired != chain
+
+
+class TestInconclusive:
+    @pytest.mark.parametrize("status,err", [
+        (403, None), (503, None), (520, None), (None, link_check.DROPPED),
+    ])
+    def test_a_host_turning_us_away_is_not_a_dead_link(self, status, err):
+        """geprc.com and ainstein.ai were reported dead weekly while online."""
+        assert link_check.is_inconclusive(status, err)
+
+    @pytest.mark.parametrize("status,err", [
+        (404, None), (410, None), (500, None), (None, "timeout"),
+        (None, "DNS: no such host"), (None, "connection refused"),
+    ])
+    def test_real_failures_still_count(self, status, err):
+        assert not link_check.is_inconclusive(status, err)
 
 
 class TestThrottling:

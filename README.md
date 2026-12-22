@@ -56,7 +56,7 @@ fcpicker/
 │   └── requirements.txt
 ├── data/
 │   ├── boards/<slug>.json   # source of truth, one per board, committed
-│   └── fcpicker.sqlite      # generated, gitignored
+│   └── fcpicker.sqlite      # generated, committed
 ├── frontend/
 │   ├── public/boards.json   # bundled, committed (so Cloudflare can build)
 │   └── src/                 # React + Vite + TypeScript app

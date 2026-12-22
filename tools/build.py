@@ -811,6 +811,17 @@ _VARIANT_TOKENS = (
 )
 
 
+# Tokens naming the processor ("f405", "h743", or a bare "405" split off a longer
+# word). Dozens of unrelated vendors build an F405 AIO, so these say nothing
+# about whose board a page describes.
+_MCU_TOKEN_RE = re.compile(r"^(?:stm32)?[fgh]?\d+$")
+
+
+def _is_generic_token(tok: str) -> bool:
+    """True when a token could belong to any vendor's board."""
+    return bool(_MCU_TOKEN_RE.match(tok)) or tok in _VARIANT_TOKENS
+
+
 def _variants_in(norm: str) -> set[str]:
     return {t for t in _VARIANT_TOKENS if t in norm}
 
@@ -896,6 +907,13 @@ def build_docs_map() -> dict[str, tuple[str, list[str], str]]:
     return out
 
 
+# A link into ArduPilot's own hwdef tree: (HAL directory, board directory).
+_HWDEF_LINK_RE = re.compile(
+    r"github\.com/ArduPilot/ardupilot/(?:blob|tree)/master/libraries/"
+    r"(AP_HAL_\w+)/hwdef/([^/]+)"
+)
+
+
 def build_index_url_map() -> dict[str, str]:
     """Map normalized board name → external URL from the autopilots index.
 
@@ -912,6 +930,9 @@ def build_index_url_map() -> dict[str, str]:
         target = target.strip()
         if not target.startswith(("http://", "https://")):
             continue  # internal wiki stem — already covered by build_docs_map
+        hwdef = _HWDEF_LINK_RE.search(target)
+        if hwdef and not (ARDUPILOT_ROOT / "libraries" / hwdef[1] / "hwdef" / hwdef[2]).is_dir():
+            continue  # the index still names a renamed or removed board: a 404
         key = _norm(disp)
         if key:
             out.setdefault(key, target)
@@ -943,7 +964,9 @@ def match_docs_url(
        guard against accidental hits on short tokens.
     4. Meaningful-token overlap: every alphabetic token of length >= 3 in the
        slug must appear (exact or substring) in some wiki token of length
-       >= 3, AND at least 2 such tokens must agree.
+       >= 3, AND at least 2 such tokens must agree, AND at least one of them
+       must identify the product. MCU + form factor alone ("f405" + "aio")
+       linked ACNS, JHEMCU and HGLRC boards to other vendors' pages.
 
     When several wiki pages tie on overlap (e.g. ...kakutef7aio vs
     ...kakutef7mini both contain "kakutef7"), the variant qualifier in the
@@ -1013,15 +1036,16 @@ def match_docs_url(
         if len(wtoks) < 1:
             continue
         hits = 0
+        identified = False
         for st in slug_toks:
             for wt in wtoks:
-                if st == wt:
+                if st == wt or (
+                    len(st) >= 3 and len(wt) >= 3 and (st in wt or wt in st)
+                ):
                     hits += 1
+                    identified = identified or not _is_generic_token(st)
                     break
-                if len(st) >= 3 and len(wt) >= 3 and (st in wt or wt in st):
-                    hits += 1
-                    break
-        if hits < threshold:
+        if hits < threshold or not identified:
             continue
         wiki_specificity = hits / len(wtoks)  # higher = wiki is more focused on these tokens
         ranking = (hits, wiki_specificity, doc, platform)
@@ -1342,6 +1366,18 @@ def main() -> int:
     bundle(boards_dir, FRONTEND_PUBLIC / "boards.json")
 
     img_count = export_hwdef_images(ARDUPILOT_HWDEF, FRONTEND_PUBLIC / "hwdef-images.json")
+
+    # A board renamed or dropped upstream leaves its file behind: this script
+    # only ever writes the boards it parsed. Say so, or the catalog keeps
+    # advertising a target that no longer exists.
+    parsed_slugs = {p.slug for p in parsed}
+    for f in sorted(boards_dir.glob("*.json")):
+        if f.stem in parsed_slugs:
+            continue
+        if (json.loads(f.read_text()).get("manual") or {}).get("discontinued"):
+            continue
+        print(f"warning: {f.stem} is in the catalog but has no upstream hwdef "
+              "(renamed or removed?)", file=sys.stderr)
 
     matched = sum(1 for p in parsed if p.docs_url)
     print(f"Parsed {n_boards} autopilot boards "

@@ -17,6 +17,8 @@ import dataclasses
 import json
 from pathlib import Path
 
+import pytest
+
 from build import is_autopilot, merge_bdshot_targets, parse_board
 
 FIXTURES = Path(__file__).parent / "fixtures" / "hwdef"
@@ -220,3 +222,57 @@ def test_linux_platform_board_parses():
     assert p.mcu_part is None
     assert p.flash_kb is None
     assert [imu[0] for imu in p.imus] == ["Invensense"]
+
+
+# ---------------------------------------------------------------------------
+# Docs matching
+# ---------------------------------------------------------------------------
+
+def _docs_map(*stems):
+    from build import _norm, _tokens
+
+    out = {}
+    for stem in stems:
+        core = stem.removeprefix("common-").removesuffix("-overview")
+        out[_norm(core)] = (stem, _tokens(core), "copter")
+    return out
+
+
+@pytest.mark.parametrize("slug,other_vendor_page", [
+    ("ACNS-F405AIO", "common-speedybeef405aio"),
+    ("JHEMCUF405WING", "common-speedybeef405wing"),
+    ("HGLRC_H743_PRO", "common-dakefpvh743pro"),
+])
+def test_docs_match_needs_more_than_mcu_and_form_factor(slug, other_vendor_page):
+    """All three really were linked to a competitor's page."""
+    from build import match_docs_url
+
+    assert match_docs_url(slug, _docs_map(other_vendor_page)) is None
+
+
+@pytest.mark.parametrize("slug,page", [
+    ("BlitzWingH743", "common-blitzh743wing"),
+    ("CubeOrangePlus", "common-thecubeorange-overview"),
+    ("3DRControlZeroG", "common-3DR_Control_Zero_OEM_G"),
+])
+def test_docs_match_still_finds_reordered_names(slug, page):
+    from build import match_docs_url
+
+    url = match_docs_url(slug, _docs_map(page))
+    assert url and url.endswith(f"/{page}.html")
+
+
+def test_index_links_to_a_removed_hwdef_are_ignored(tmp_path, monkeypatch):
+    """The wiki index kept linking Lectron-Pi5-H7 after upstream renamed it."""
+    import build
+
+    base = "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef"
+    (tmp_path / "libraries/AP_HAL_ChibiOS/hwdef/Kept").mkdir(parents=True)
+    (tmp_path / "common-autopilots.rst").write_text(
+        f"    Kept <{base}/Kept/README.md>\n"
+        f"    Gone <{base}/Gone/README.md>\n"
+        "    Vendor <https://example.invalid/fc>\n"
+    )
+    monkeypatch.setattr(build, "ARDUPILOT_ROOT", tmp_path)
+    monkeypatch.setattr(build, "ARDUPILOT_WIKI_DOCS", tmp_path)
+    assert set(build.build_index_url_map()) == {"kept", "vendor"}

@@ -29,6 +29,8 @@ MCU_TARGET_ALIASES = {
     frozenset({"STM32F765", "STM32F767"}),
     frozenset({"STM32H753", "STM32H743"}),
     frozenset({"STM32H755", "STM32H757"}),
+    # H747 is the H757 without the crypto block; BBL-Ei-1 carries the former.
+    frozenset({"STM32H747", "STM32H757"}),
 }
 
 # Boards where the two sources genuinely disagree, as of writing. Shrink this

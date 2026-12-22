@@ -276,3 +276,62 @@ def test_index_links_to_a_removed_hwdef_are_ignored(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "ARDUPILOT_ROOT", tmp_path)
     monkeypatch.setattr(build, "ARDUPILOT_WIKI_DOCS", tmp_path)
     assert set(build.build_index_url_map()) == {"kept", "vendor"}
+
+
+# ---------------------------------------------------------------------------
+# Facts the hwdef states indirectly
+# ---------------------------------------------------------------------------
+
+def _parse(tmp_path, text, slug="TestBoard"):
+    d = tmp_path / slug
+    d.mkdir()
+    (d / "hwdef.dat").write_text(text)
+    return parse_board(d)
+
+
+_IMU = "SPIDEV a SPI1 DEVID1 A_CS MODE3 1*MHZ 8*MHZ\nIMU Invensensev3 SPI:a ROTATION_NONE\n"
+
+
+@pytest.mark.parametrize("extra,expected", [
+    ("IOMCU_UART USART6\n", True),
+    ("IOMCU_UART USART6\nundef AP_FEATURE_SBUS_OUT\n", False),
+    ("", False),
+])
+def test_iomcu_boards_have_sbus_out_unless_they_opt_out(tmp_path, extra, expected):
+    """The SBUS-out filter matched zero boards: hwdefs never declare it."""
+    assert _parse(tmp_path, _IMU + extra).sbus_out is expected
+
+
+@pytest.mark.parametrize("enum,number", [
+    ("RCIN", 23), ("Tramp", 44), ("Sbus1", 15), ("MAVLink", 1), ("GPS2", 6),
+    ("ESCTelemetry", 16), ("MSP_DisplayPort", 42), ("None", -1),
+])
+def test_serial_protocol_enum_names_resolve(tmp_path, enum, number):
+    p = _parse(tmp_path, _IMU + "SERIAL_ORDER OTG1 USART1\n"
+               f"define DEFAULT_SERIAL1_PROTOCOL SerialProtocol_{enum}\n")
+    proto = p.serial_ports[1]["protocol"]
+    assert (proto["id"], proto["from_hwdef"]) == (number, True)
+
+
+def test_imu_without_instance_on_its_own_chip_select_is_kept(tmp_path):
+    p = _parse(tmp_path, """
+SPIDEV icm SPI4 DEVID1 G1_CS MODE3 1*MHZ 8*MHZ
+SPIDEV lsm_1 SPI4 DEVID2 G1_CS MODE3 1*MHZ 8*MHZ
+SPIDEV lsm SPI2 DEVID1 G2_CS MODE3 1*MHZ 8*MHZ
+IMU Invensensev3 SPI:icm ROTATION_NONE INSTANCE:0
+IMU LSM6DSV SPI:lsm_1 ROTATION_NONE INSTANCE:0
+IMU LSM6DSV SPI:lsm ROTATION_NONE
+""")
+    assert len(p.imus) == 3
+    assert len({imu[3] for imu in p.imus}) == 2
+
+
+def test_tbs_flight_controller_is_not_mistaken_for_a_tbs_node():
+    assert is_autopilot("TBS-Colibri-F7")
+    assert not is_autopilot("TBS-L431-BattMon")
+
+
+def test_removing_the_iomcu_removes_its_outputs(tmp_path):
+    p = _parse(tmp_path, _IMU + "IOMCU_UART USART6\ndefine HAL_WITH_IO_MCU_DSHOT 1\n"
+               "undef IOMCU_UART\n")
+    assert (p.iomcu, p.pwm_io, p.sbus_out) == (False, 0, False)

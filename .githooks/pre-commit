@@ -9,11 +9,11 @@ cd "$repo_root"
 staged="$(git diff --cached --name-only --diff-filter=ACMR)"
 
 # Re-bundle per-board JSON files into frontend/public/boards.json
-# whenever any data/boards/*.json is staged.
-if echo "$staged" | grep -qE '^data/boards/.*\.json$'; then
+# whenever any data/boards/*.json or the manufacturer registry is staged.
+if echo "$staged" | grep -qE '^data/(boards/.*|manufacturers)\.json$'; then
   echo "[pre-commit] bundling per-board JSON…"
   python3 tools/bundle.py
-  git add frontend/public/boards.json
+  git add frontend/public/boards.json frontend/public/manufacturers.json frontend/public/sitemap.xml
 
   # Guardrail: fail the commit if any board would display a physically
   # impossible sensor count (e.g. "15 barometers"). --no-verify to bypass.

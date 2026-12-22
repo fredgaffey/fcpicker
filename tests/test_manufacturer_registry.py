@@ -81,3 +81,13 @@ def test_verified_entries_carry_at_least_one_url(registry):
 def test_partner_flag_is_present_and_boolean(registry):
     bad = [e["id"] for e in registry if not isinstance(e.get("ardupilot_partner"), bool)]
     assert not bad, f"ardupilot_partner missing or non-boolean: {bad}"
+
+
+def test_bundled_registry_matches_the_source(repo_root, tmp_path):
+    """The site reads the copy in frontend/public; a stale one ships silently."""
+    from bundle import bundle_manufacturers
+
+    fresh = tmp_path / "manufacturers.json"
+    bundle_manufacturers(repo_root / "data" / "manufacturers.json", fresh)
+    committed = repo_root / "frontend" / "public" / "manufacturers.json"
+    assert fresh.read_text() == committed.read_text(), "run tools/bundle.py"

@@ -94,7 +94,9 @@ test.describe("catalog behaviour", () => {
     // appears nowhere in the hwdef-derived slug/name, only in manual.variants.
     await page.goto("/");
     await page.getByPlaceholder(/Cube, Pixhawk, Matek/i).fill("Pixhawk 6X Pro");
-    await expect(page.getByRole("link", { name: /Pixhawk6X/ })).toBeVisible();
+    // Exact: the -ODID and -PPPGW variants also match a /Pixhawk6X/ pattern
+    // until the filter has re-rendered the table.
+    await expect(page.getByRole("link", { name: "Pixhawk6X", exact: true })).toBeVisible();
   });
 
   test("no console errors across the selector and a board page", async ({

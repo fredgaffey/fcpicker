@@ -544,7 +544,7 @@ export default function Selector() {
           <label className="toggle">
             <input type="checkbox" checked={f.iomcu} onChange={(e) => set("iomcu", e.target.checked)} />
             <span className="toggle-mark" aria-hidden />
-            <span className="toggle-label">IOMCU (16 PWM)</span>
+            <span className="toggle-label">IOMCU (+8 PWM)</span>
           </label>
           <label className="toggle">
             <input type="checkbox" checked={f.bdshot} onChange={(e) => set("bdshot", e.target.checked)} />

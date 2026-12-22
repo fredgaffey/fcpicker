@@ -1,0 +1,367 @@
+{
+  "slug": "Lectron-H7-Core",
+  "name": "Lectron-H7-Core",
+  "platform": "chibios",
+  "manufacturer": "Lectron Technologies",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H753xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "UART8",
+      "USART2",
+      "UART4",
+      "USART3"
+    ],
+    "i2c_count": 4,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C2",
+      "I2C3"
+    ],
+    "spi_count": 5,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI5",
+      "SPI6"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 8,
+      "io": 8,
+      "total": 16
+    },
+    "ethernet": true,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 7,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": "PF8",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "Telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "Telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "Telem3"
+      },
+      {
+        "serial": 6,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PH13",
+        "rx": "PH14",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "DEBUG"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 3,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686",
+      "variant": null,
+      "slot": "SPI2/CS:ICM45686_CS",
+      "chip_display": "ICM45686"
+    },
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI3/CS:BMI088_A_CS",
+      "chip_display": "BMI088"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "MS5611",
+      "bus": "I2C:2:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "BMP581",
+      "bus": "I2C:0:0x46",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "BMM350",
+      "bus": "I2C:0:0x14",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-Core/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Lectron Technologies",
+    "marketing_name": "Lectron H7 Core",
+    "mcu_part": "STM32H753",
+    "imu_models": [
+      "ICM-45686",
+      "BMI088",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "BMP581",
+      "MS5611"
+    ],
+    "compass_models": [
+      "BMM350"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 110,
+    "dimensions_mm": {
+      "length": 83.1,
+      "width": 44.6,
+      "height": 27.85
+    },
+    "mounting_pattern_mm": "54x26",
+    "mounting_hole_dia_mm": 3.5,
+    "bec_outputs": [
+      {
+        "rail": "5V peripheral",
+        "volts": 5,
+        "amps": 1.5
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 2,
+    "notable_connectors": [
+      "Pixhawk Autopilot Bus (FMU module to carrier)",
+      "POWER A and POWER B (6-pin CLIK-Mate, I2C power module)",
+      "ETH",
+      "SPI6",
+      "AD&IO",
+      "IO DEBUG",
+      "USB Type-C and JST-GH USB"
+    ],
+    "pinout_notes": "FMUv6X-style: STM32H753 module on carrier with STM32F103 IOMCU. M1-M8 from IOMCU (PWM only), A1-A8 from FMU. Module input is 5 V on the power ports. 7 user UARTs; USART6 is internal to the IOMCU.",
+    "discrepancies": [
+      "The catalog has io.sbus_out false, but the README lists S.BUS output (RC OUT) on the IOMCU, enabled with BRD_SBUS_OUT.",
+      "The catalog has power.monitor_inputs 3 (hwdef VDD_BRICK1-3 sense pins), but the README lists two power ports, POWER A and POWER B."
+    ],
+    "confidence": "high",
+    "field_checks": [
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H753",
+        "readme": "STM32H753",
+        "wiki": null,
+        "manufacturer": "STM32H753",
+        "agree": "agree"
+      },
+      {
+        "field": "imu",
+        "hwdef": "ICM-45686, BMI088, ICM-42688-P",
+        "readme": "same",
+        "wiki": null,
+        "manufacturer": "same",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7 + IOMCU link",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": "SERIAL1-7",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "110",
+        "wiki": null,
+        "manufacturer": "110",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-Core/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-Core/README.md",
+      "https://lectronuser.github.io/Lectron-Doc-Center/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/flight-controller/h7-core/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/flight-controller/h7-core/dimension/",
+      "https://lectrontech.com/"
+    ]
+  }
+}

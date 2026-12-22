@@ -1,0 +1,368 @@
+{
+  "slug": "BlueBerryH743",
+  "name": "BlueBerryH743",
+  "platform": "chibios",
+  "manufacturer": "BlueBerry",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C2",
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI4"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 13,
+      "io": 0,
+      "total": 13
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": false,
+    "adc_inputs": 5,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PB9",
+        "rx": "PB8",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 5,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": "PE9",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 37,
+          "name": "SmartAudio",
+          "from_hwdef": true
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:IMU1_CS",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42605",
+      "variant": null,
+      "slot": "SPI4/CS:IMU2_CS",
+      "chip_display": "ICM42605"
+    },
+    {
+      "chip": "Invensense",
+      "bus": "SPI:mpu6000",
+      "variant": null,
+      "slot": "SPI1/CS:IMU1_CS",
+      "chip_display": "MPU6000"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BlueBerryH743/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "BlueBerry",
+    "marketing_name": "BlueBerry_H743",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "ICM42688",
+      "ICM42605"
+    ],
+    "baro_models": [
+      "SPL06"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 40,
+    "dimensions_mm": {
+      "length": 34,
+      "width": 51,
+      "height": 15
+    },
+    "voltage_cells": "3-12S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "9V VTX",
+        "volts": 9,
+        "amps": 3
+      },
+      {
+        "rail": "VX servo (5V default; 6/7.2/8.4V selectable)",
+        "volts": 5,
+        "amps": 16
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "wireless": "On-board Bluetooth module (SPP and BLE) on UART1",
+    "notable_connectors": [
+      "Remote USB board with buzzer and boot switch",
+      "HD VTX connector",
+      "Analog VTX connector",
+      "UART8 connector",
+      "CAN",
+      "microSD"
+    ],
+    "pinout_notes": "12 DShot PWM outputs plus a PWM-only LED pad (output 13). UART1 is taken by Bluetooth. Dual switchable analog camera inputs CM1/CM2.",
+    "discrepancies": [
+      "The hwdef also probes an MPU6000 on the same chip-select as the ICM42688; the README lists only ICM42688 and ICM42605.",
+      "UART1 is one of the 7 UARTs but the README says it is dedicated to the Bluetooth module."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "ICM42688/MPU6000 + ICM42605",
+        "readme": "ICM42688 + ICM42605",
+        "wiki": null,
+        "manufacturer": "same (PR #33617)",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "1",
+        "readme": "1",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "baro_models",
+        "hwdef": "SPL06",
+        "readme": "SPL06",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/BlueBerryH743.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BlueBerryH743/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BlueBerryH743/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BlueBerryH743/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/pull/33617"
+    ]
+  }
+}

@@ -110,10 +110,10 @@ describe("purchaseUrl", () => {
 
 describe("boardManufacturer", () => {
   it("prefers manual.manufacturer over the top-level manufacturer, on real data", () => {
-    // Lectron-Pi5-H7's hwdef-derived manufacturer is the short "Lectron"; the
+    // Lectron-Pi5-Pro's build-derived manufacturer is the short "Lectron"; the
     // curated manual block has the full company name. If precedence ever
     // flipped, this board's card would regress to the shorter name.
-    const b = board("Lectron-Pi5-H7");
+    const b = board("Lectron-Pi5-Pro");
     expect(b.manufacturer).toBe("Lectron");
     expect(b.manual?.manufacturer).toBe("Lectron Technologies");
     expect(boardManufacturer(b)).toBe("Lectron Technologies");

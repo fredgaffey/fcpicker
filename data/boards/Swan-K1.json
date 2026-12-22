@@ -40,13 +40,13 @@
     "usb_count": 2,
     "pwm": {
       "fmu": 8,
-      "io": 8,
-      "total": 16
+      "io": 0,
+      "total": 8
     },
     "ethernet": false,
     "sdcard": true,
     "sbus_out": false,
-    "iomcu": true,
+    "iomcu": false,
     "bdshot": false,
     "adc_inputs": 9,
     "serial_ports": [

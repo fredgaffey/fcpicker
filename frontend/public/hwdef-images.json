@@ -44,6 +44,28 @@
       ]
     },
     {
+      "slug": "AET-H743-Basic-V2",
+      "is_autopilot": true,
+      "images": [
+        "AET-H743-Basic-V2_core_board.png",
+        "AET-H743-Basic-V2_overview.png",
+        "AET-H743-Basic-V2_pdb_1to2.png",
+        "AET-H743-Basic-V2_pdb_1to4.png",
+        "AET-H743-Basic-V2_pdb_default.png",
+        "AET-H743-Basic-V2_power_board.png"
+      ]
+    },
+    {
+      "slug": "AET-U7",
+      "is_autopilot": true,
+      "images": [
+        "AET-U7_overall_preview.jpg",
+        "AET-U7_pin_definition.jpg",
+        "AET-U7_pin_position.jpg",
+        "AET-U7_power_board.jpg"
+      ]
+    },
+    {
       "slug": "AET_H743_Air",
       "is_autopilot": true,
       "images": [
@@ -107,10 +129,45 @@
       ]
     },
     {
+      "slug": "AcctonGodwit_GFF4",
+      "is_autopilot": true,
+      "images": [
+        "gps.png",
+        "orientation_back.png",
+        "orientation_front.png",
+        "outlook.png",
+        "pin_definition.png",
+        "wiring.png"
+      ]
+    },
+    {
+      "slug": "AcctonGodwit_GFH7",
+      "is_autopilot": true,
+      "images": [
+        "gps.png",
+        "motor_esc_wiring.png",
+        "orientation_back.png",
+        "orientation_front.png",
+        "outlook.png",
+        "pin_definition.png",
+        "radio.png",
+        "sdcard.png",
+        "wiring.png"
+      ]
+    },
+    {
       "slug": "AeroCogito-H7Digital",
       "is_autopilot": true,
       "images": [
         "H7-Digital_pinout.jpg"
+      ]
+    },
+    {
+      "slug": "AeroStemH743V1",
+      "is_autopilot": true,
+      "images": [
+        "AeroStemH743V1_Connectors.jpg",
+        "AeroStemH743V1_Pinout.jpg"
       ]
     },
     {
@@ -160,6 +217,15 @@
       "is_autopilot": true,
       "images": [
         "img.png"
+      ]
+    },
+    {
+      "slug": "BBL-Ei-1",
+      "is_autopilot": true,
+      "images": [
+        "BBL-Ei-1.png",
+        "pin_definition.png",
+        "pin_definition_2.png"
       ]
     },
     {
@@ -265,6 +331,15 @@
       ]
     },
     {
+      "slug": "BlueBerryH743",
+      "is_autopilot": true,
+      "images": [
+        "Blueberry_H743_overview.jpg",
+        "Blueberry_H743_pinout.png",
+        "Blueberry_H743_wiring_diagram.png"
+      ]
+    },
+    {
       "slug": "BrahmaF4",
       "is_autopilot": true,
       "images": [
@@ -323,6 +398,14 @@
       "images": [
         "CSKY405.png",
         "CSKY405_wiring.png"
+      ]
+    },
+    {
+      "slug": "CSKY_AVEGA6X",
+      "is_autopilot": true,
+      "images": [
+        "CSKY_AVEGA6X_Board.jpg",
+        "CSKY_AVEGA6X_Pinout.png"
       ]
     },
     {
@@ -437,6 +520,14 @@
       ]
     },
     {
+      "slug": "CyberX-Cube",
+      "is_autopilot": true,
+      "images": [
+        "CyberX-Cube.png",
+        "CyberX-Cube_pinout.png"
+      ]
+    },
+    {
       "slug": "CyberX-v10",
       "is_autopilot": true,
       "images": [
@@ -487,12 +578,39 @@
       ]
     },
     {
+      "slug": "DCD-FC",
+      "is_autopilot": true,
+      "images": [
+        "images/FUUP.png",
+        "images/GPS1.png",
+        "images/GPS2.png",
+        "images/I2C.png",
+        "images/IOUP.png",
+        "images/S_B.png",
+        "images/S_OUT.png",
+        "images/TLM1.png",
+        "images/TLM2.png",
+        "images/TLM3.png",
+        "images/dimensions_front.png",
+        "images/power_pwm.png",
+        "images/product_photo.webp"
+      ]
+    },
+    {
       "slug": "DroneerF405",
       "is_autopilot": true,
       "images": [
         "DroneerF405_Board_Bottom.jpg",
         "DroneerF405_Board_Pinout.jpg",
         "DroneerF405_Board_Top.jpg"
+      ]
+    },
+    {
+      "slug": "DroneerX6",
+      "is_autopilot": true,
+      "images": [
+        "DroneerX6_Pinout.png",
+        "DroneerX6_V1.png"
       ]
     },
     {
@@ -520,6 +638,23 @@
       "is_autopilot": true,
       "images": [
         "FlyFishRCF405-pinout.jpg"
+      ]
+    },
+    {
+      "slug": "FlyingMoonH743P",
+      "is_autopilot": true,
+      "images": [
+        "FlyingMoonH743P_bottom.jpg",
+        "FlyingMoonH743P_connectors.png",
+        "FlyingMoonH743P_imu_bottom.jpg",
+        "FlyingMoonH743P_imu_top.jpg",
+        "FlyingMoonH743P_imuh_bottom.jpg",
+        "FlyingMoonH743P_imuh_top.jpg",
+        "FlyingMoonH743P_pmu.jpg",
+        "FlyingMoonH743P_pmu_pinout.png",
+        "FlyingMoonH743P_side_connectors.jpg",
+        "FlyingMoonH743P_side_ports.jpg",
+        "FlyingMoonH743P_top.jpg"
       ]
     },
     {
@@ -617,6 +752,14 @@
       ]
     },
     {
+      "slug": "GEPRC_TAKER_H743MINI",
+      "is_autopilot": true,
+      "images": [
+        "TAKER_H743_MINI_Bottom.png",
+        "TAKER_H743_MINI_Top.png"
+      ]
+    },
+    {
       "slug": "GPILOT_P1",
       "is_autopilot": true,
       "images": [
@@ -658,6 +801,15 @@
       ]
     },
     {
+      "slug": "HGLRC_H743_PRO",
+      "is_autopilot": true,
+      "images": [
+        "board-bottom.png",
+        "board-top.png",
+        "connector-detail.png"
+      ]
+    },
+    {
       "slug": "HWH7",
       "is_autopilot": true,
       "images": [
@@ -677,6 +829,15 @@
       "images": [
         "Thunder-H7-1.png",
         "Thunder-H7-2.png"
+      ]
+    },
+    {
+      "slug": "IndiH743",
+      "is_autopilot": true,
+      "images": [
+        "IndiH743.jpg",
+        "pinout_back.jpg",
+        "pinout_front.jpg"
       ]
     },
     {
@@ -815,15 +976,79 @@
       ]
     },
     {
-      "slug": "Lectron-Pi5-H7",
+      "slug": "Lectron-H7-Core",
       "is_autopilot": true,
       "images": [
-        "cm5_izo_view_conn_back.png",
-        "cm5_izo_view_conn_front.png",
-        "cm5_wiring.png",
-        "dimension.png",
-        "lectron_pi5_autopilot.png",
-        "pinouts.png"
+        "h7-core-1.png",
+        "h7-core-2.png",
+        "h7-core-back.png",
+        "h7-core-dimension.png",
+        "h7-core-front.png",
+        "h7-core-module.png",
+        "h7-core-pinouts.png",
+        "h7-core-wiring.png",
+        "h7-core.png"
+      ]
+    },
+    {
+      "slug": "Lectron-H7-FPV",
+      "is_autopilot": true,
+      "images": [
+        "h7-fpv-connectors.png",
+        "h7-fpv-dimension.png",
+        "h7-fpv-pinouts.png",
+        "h7-fpv-wiring.png",
+        "h7-fpv.png"
+      ]
+    },
+    {
+      "slug": "Lectron-H7-FPV-Pro",
+      "is_autopilot": true,
+      "images": [
+        "h7-fpv-pro-connectors.png",
+        "h7-fpv-pro-dimension.png",
+        "h7-fpv-pro-pinouts.png",
+        "h7-fpv-pro-top-bottom.png",
+        "h7-fpv-pro-wiring.png"
+      ]
+    },
+    {
+      "slug": "Lectron-H7-Matrix",
+      "is_autopilot": true,
+      "images": [
+        "h7-matrix-1.png",
+        "h7-matrix-back.png",
+        "h7-matrix-dimension.png",
+        "h7-matrix-front.png",
+        "h7-matrix-pinouts.png",
+        "h7-matrix-wiring.png",
+        "h7-matrix.png",
+        "jst-gh-pin1.png"
+      ]
+    },
+    {
+      "slug": "Lectron-Pi5",
+      "is_autopilot": true,
+      "images": [
+        "pi5-back.png",
+        "pi5-connectors.png",
+        "pi5-dimension.png",
+        "pi5-front.png",
+        "pi5-pinouts.png",
+        "pi5-wiring.png"
+      ]
+    },
+    {
+      "slug": "Lectron-Pi5-Pro",
+      "is_autopilot": true,
+      "images": [
+        "pi5-pro-1.png",
+        "pi5-pro-2.png",
+        "pi5-pro-back.png",
+        "pi5-pro-dimension.png",
+        "pi5-pro-front.png",
+        "pi5-pro-pinouts.png",
+        "pi5-pro-wiring.png"
       ]
     },
     {
@@ -842,6 +1067,16 @@
         "LUXF765_NDAA_BOTTOM.png",
         "LUXF765_NDAA_Slim_Graphic.png",
         "LUXF765_NDAA_TOP.png"
+      ]
+    },
+    {
+      "slug": "LumenierLUXH743-NDAA",
+      "is_autopilot": true,
+      "images": [
+        "LUXH743_NDAA_BOTTOM.png",
+        "LUXH743_NDAA_PINOUT_BOTTOM.png",
+        "LUXH743_NDAA_PINOUT_TOP.png",
+        "LUXH743_NDAA_TOP.png"
       ]
     },
     {
@@ -1040,6 +1275,14 @@
       "images": [
         "NxtPX4v2_BackView.jpg",
         "NxtPX4v2_FrontView.jpg"
+      ]
+    },
+    {
+      "slug": "Nyxtronics_NYX405V1",
+      "is_autopilot": true,
+      "images": [
+        "NYX405V1.jpeg",
+        "Pinout.png"
       ]
     },
     {
@@ -1331,6 +1574,14 @@
       ]
     },
     {
+      "slug": "SimpliflyNeo",
+      "is_autopilot": true,
+      "images": [
+        "Connector_Pinout_Simplifly_Neo.png",
+        "Simplifly_Neo_Board.png"
+      ]
+    },
+    {
       "slug": "SkyDroid-S3",
       "is_autopilot": true,
       "images": [
@@ -1601,6 +1852,16 @@
       ]
     },
     {
+      "slug": "ZP-MH743",
+      "is_autopilot": true,
+      "images": [
+        "ZP-MH743_Pinout_Back.webp",
+        "ZP-MH743_Pinout_Front.webp",
+        "ZP-MH743_Wiring_Ports.webp",
+        "ZP-MH743_Wiring_Power.webp"
+      ]
+    },
+    {
       "slug": "ZenFC743",
       "is_autopilot": true,
       "images": [
@@ -1626,6 +1887,14 @@
         "ZeroOneX6_Air.jpg",
         "ZeroOneX6_Air.png",
         "ZeroOneX6_AirSeriesPinout.jpg"
+      ]
+    },
+    {
+      "slug": "ZeroOneX9",
+      "is_autopilot": true,
+      "images": [
+        "zeroone-x9-pinout.jpg",
+        "zeroone-x9-series.jpg"
       ]
     },
     {

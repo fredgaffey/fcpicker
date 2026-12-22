@@ -158,9 +158,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "RC input or Ext UART"
       },
@@ -174,9 +174,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 15,
+          "name": "SBUS out",
+          "from_hwdef": true
         },
         "hint": "SBUS OUT or Ext UART"
       },

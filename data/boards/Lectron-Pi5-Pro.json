@@ -1,0 +1,378 @@
+{
+  "slug": "Lectron-Pi5-Pro",
+  "name": "Lectron-Pi5-Pro",
+  "platform": "chibios",
+  "manufacturer": "Lectron",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H753xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "UART8",
+      "USART2",
+      "UART4",
+      "USART3"
+    ],
+    "i2c_count": 4,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C2",
+      "I2C3"
+    ],
+    "spi_count": 5,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI5",
+      "SPI6"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 8,
+      "io": 8,
+      "total": 16
+    },
+    "ethernet": true,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 6,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": "PF8",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "Telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "Telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "Telem3"
+      },
+      {
+        "serial": 6,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PH13",
+        "rx": "PH14",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "External"
+      },
+      {
+        "serial": 7,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "DEBUG"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686",
+      "variant": null,
+      "slot": "SPI2/CS:ICM45686_CS",
+      "chip_display": "ICM45686"
+    },
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI3/CS:BMI088_A_CS",
+      "chip_display": "BMI088"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "BMP581",
+      "bus": "I2C:0:0x46",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "MS5611",
+      "bus": "I2C:2:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "BMM350",
+      "bus": "I2C:0:0x14",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-Pro/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": "Lectron Technologies",
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Lectron",
+    "marketing_name": "Lectron Pi5 Pro Autopilot",
+    "mcu_part": "STM32H753IIK6",
+    "imu_models": [
+      "ICM-45686",
+      "BMI088",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "BMP581",
+      "MS5611"
+    ],
+    "compass_models": [
+      "BMM350"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 162.4,
+    "dimensions_mm": {
+      "length": 118.9,
+      "width": 67.1,
+      "height": 30.1
+    },
+    "mounting_pattern_mm": "96x40",
+    "voltage_min_v": 9,
+    "voltage_max_v": 26,
+    "voltage_cells": "3-6S",
+    "bec_outputs": [
+      {
+        "rail": "5V peripheral",
+        "volts": 5,
+        "amps": 1.5
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 2,
+    "notable_connectors": [
+      "XT30 power input",
+      "FMU Ethernet (100 Mbps)",
+      "CM5 Ethernet (1 Gbps)",
+      "CAN 1",
+      "CAN 2",
+      "SPI6",
+      "PWR I2C",
+      "FMU and IO DEBUG",
+      "2x 22-pin CSI",
+      "M.2 Key-M",
+      "2x USB 3.0 Type-C",
+      "micro HDMI"
+    ],
+    "pinout_notes": "Weight is with IMU-01, CM5 Lite and SD cards, without Hailo. IMU-01 sensor board carries ICM-45686, BMI088, BMP581, BMM350. TELEM3 is hardwired to the CM5. CM CAN belongs to the CM5, not the FMU.",
+    "discrepancies": [
+      "Input voltage: README says 9-26 V (3S-6S); the Lectron Doc Center says 4S-8S; lectrontech.com/pi5autopilot says 7-28 V (3S-6S). README values are recorded.",
+      "Bi-directional DShot on FMU_CH5-6: hwdef marks PD13/PD14 BIDIR and README says yes; the Doc Center says no.",
+      "lectrontech.com/pi5autopilot still lists the earlier sensor set (ICM-42670-P, BMI270, BMP390).",
+      "The catalog has io.sbus_out false, but the README lists S.BUS output (RC OUT) on the IOMCU."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "ICM-45686, BMI088, ICM-42688-P",
+        "readme": "same",
+        "wiki": null,
+        "manufacturer": "same (doc center); old set on lectrontech.com",
+        "agree": "partial"
+      },
+      {
+        "field": "voltage",
+        "hwdef": null,
+        "readme": "9-26 V, 3S-6S",
+        "wiki": null,
+        "manufacturer": "4S-8S (doc center), 7-28 V (website)",
+        "agree": "disagree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
+        "wiki": null,
+        "manufacturer": "2",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "162.4",
+        "wiki": null,
+        "manufacturer": "162.4",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-Pro/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-Pro/README.md",
+      "https://lectronuser.github.io/Lectron-Doc-Center/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/autopilot/pi5-pro/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/autopilot/pi5-pro/dimension/",
+      "https://github.com/ArduPilot/ardupilot/pull/34522",
+      "https://lectrontech.com/pi5autopilot/",
+      "https://lectrontech.com/"
+    ]
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "slug": "ZP-MH743",
+  "name": "ZP-MH743",
+  "platform": "chibios",
+  "manufacturer": "ZettaTree",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 8,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "UART5",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C2",
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 11,
+      "io": 0,
+      "total": 11
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 4,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PA2",
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB5",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI2/CS:BMI088_A_CS",
+      "chip_display": "BMI088"
+    },
+    {
+      "chip": "BMI270",
+      "bus": "SPI:bmi270",
+      "variant": null,
+      "slot": "SPI3/CS:BMI270_CS",
+      "chip_display": "BMI270"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "QMC5883P",
+      "bus": "I2C:ALL_INTERNAL:0x2C",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZP-MH743/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "ZettaTree",
+    "marketing_name": "ZP-MH743",
+    "mcu_part": "STM32H743VIH6",
+    "imu_models": [
+      "BMI088",
+      "BMI270"
+    ],
+    "baro_models": [
+      "SPA06"
+    ],
+    "compass_models": [
+      "QMC5883P"
+    ],
+    "osd_chip": "AT7456E",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "dimensions_mm": {
+      "length": 40.1,
+      "width": 40.1
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 4,
+    "voltage_min_v": 6,
+    "voltage_max_v": 36,
+    "voltage_cells": "2-8S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 3
+      }
+    ],
+    "uart_count": 8,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB-C",
+      "microSD",
+      "2x ESC headers",
+      "DJI O3/O4",
+      "FPV camera",
+      "VTX",
+      "GPS",
+      "I2C",
+      "CAN",
+      "SWD"
+    ],
+    "wireless": "Onboard Bluetooth telemetry module on UART8 (module not identified)",
+    "pinout_notes": "10 motor outputs plus LED/SERVO11. ESC header V pins carry battery voltage. UART7 is RX only; UART8 is internal (Bluetooth), so it is not on a connector.",
+    "discrepancies": [
+      "Catalog baro SPL06 is the driver name; README and PR 35423 say SPA06.",
+      "All physical figures come from the vendor-written README and PR; the Taobao listing was not opened and no other manufacturer page was found.",
+      "PR 35423 author's compass log calls the external compass QMC5883L while hwdef/README say QMC5883P (external part, not onboard)."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "BMI088+BMI270",
+        "readme": "BMI088+BMI270",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "SPL06 driver",
+        "readme": "SPA06",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": 8,
+        "readme": 8,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": 1,
+        "readme": 1,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/ZP-MH743.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZP-MH743/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZP-MH743/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZP-MH743/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/pull/35423"
+    ]
+  }
+}

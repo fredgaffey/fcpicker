@@ -48,7 +48,7 @@
     },
     "ethernet": true,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
     "bdshot": true,
     "adc_inputs": 7,
@@ -159,9 +159,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": null
       },

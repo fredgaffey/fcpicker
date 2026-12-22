@@ -84,9 +84,9 @@
         "cts": null,
         "inverted": true,
         "protocol": {
-          "id": 5,
-          "name": "GPS",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "rcinput is PB11"
       },

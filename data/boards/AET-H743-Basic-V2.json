@@ -1,0 +1,369 @@
+{
+  "slug": "AET-H743-Basic-V2",
+  "name": "AET-H743-Basic-V2",
+  "platform": "chibios",
+  "manufacturer": "AeroEggTech",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C2",
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI4"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 13,
+      "io": 0,
+      "total": 13
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 6,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "USART3 (NODMA - standard-rate telemetry, DMA released to motor timers)"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PB9",
+        "rx": "PB8",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 5,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "USART6 (RC input, RX DMA enabled)"
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": "PE9",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART8 (NODMA - spare \"user\" port, DMA released to motor timers)"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI1/CS:IMU1_CS",
+      "chip_display": "BMI088"
+    },
+    {
+      "chip": "BMI270",
+      "bus": "SPI:bmi270",
+      "variant": null,
+      "slot": "SPI4/CS:IMU3_CS",
+      "chip_display": "BMI270"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-H743-Basic-V2/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "AeroEggTech",
+    "marketing_name": "AET-H743-Basic-V2",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "BMI088",
+      "BMI270"
+    ],
+    "baro_models": [
+      "SPL06"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 45,
+    "dimensions_mm": {
+      "length": 49,
+      "width": 36,
+      "height": 17
+    },
+    "voltage_min_v": 7,
+    "voltage_max_v": 25.2,
+    "voltage_cells": "2-6S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 4
+      },
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 2
+      },
+      {
+        "rail": "VX servo (5V default, 7.4V selectable)",
+        "volts": 5,
+        "amps": 10
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB board connector",
+      "CAN",
+      "MicroSD",
+      "Modular solder-free PDB (default, 1-to-2, 1-to-4)"
+    ],
+    "pinout_notes": "12 motor/servo outputs plus PWM13 for WS2812; RC on USART6; UART7 has RTS/CTS and a Bluetooth module; RELAY1 (GPIO 81) switches 9V VTX rail; GPIO 82 camera switch; two battery monitor inputs",
+    "wireless": "Bluetooth module included by default (UART7)",
+    "discrepancies": [
+      "The catalog docs_url points at the wiki page common-AET-H743-Basic.html, which documents the V1 board (dual ICM42688P, DPS310 or SPL06), not V2 (README and hwdef: BMI088 + BMI270, SPL06).",
+      "hwdef defines a second battery monitor (BATT2 pins 18/7) and the README describes two; the catalog has power.monitor_inputs = 1.",
+      "hwdef sets DEFAULT_SERIAL6_PROTOCOL to RCIN; the catalog shows SERIAL6 protocol None.",
+      "README cites a 50 V capacitor option allowing 33.6 V direct PDB input; voltage_max_v here is the plain 25.2 V figure."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/AET-H743-Basic-V2.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-H743-Basic-V2/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-H743-Basic-V2/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-H743-Basic-V2/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-AET-H743-Basic.rst",
+      "https://github.com/ArduPilot/ardupilot/pull/35154",
+      "https://www.aeroeggtech.com/",
+      "https://www.aeroeggtech.com/en/autopilot.html",
+      "https://doc.aeroeggtech.com/",
+      "https://doc.aeroeggtech.com/books/aet-h743-basic",
+      "https://discuss.ardupilot.org/t/aeroeggtech-aet-h743-v2-0/144729"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "BMI088 + BMI270",
+        "readme": "BMI088 + BMI270",
+        "wiki": "V1 page: dual ICM42688P (different board)",
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": "V1 page lists UART1-4,6-8",
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "45",
+        "wiki": "V1: 45",
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": null,
+        "readme": "49x36x17",
+        "wiki": "V1: 36x47x17",
+        "manufacturer": null,
+        "agree": "unknown"
+      }
+    ]
+  }
+}

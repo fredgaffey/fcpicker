@@ -2,7 +2,7 @@
   "slug": "CoreWingF405WingV2",
   "name": "CoreWingF405WingV2",
   "platform": "chibios",
-  "manufacturer": null,
+  "manufacturer": "CoreWing",
   "mcu": {
     "family": "STM32F4xx",
     "part": "STM32F405xx"
@@ -150,9 +150,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "USART6 (ELRS)"
       }
@@ -203,8 +203,8 @@
     "tracker",
     "blimp"
   ],
-  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CoreWingF405WingV2/README.md",
-  "repo_url": null,
+  "docs_url": "https://ardupilot.org/copter/docs/common-CoreWingF405WingV2.html",
+  "repo_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CoreWingF405WingV2/README.md",
   "manual": {
     "status": "not_started",
     "manufacturer": "CoreWing",
@@ -221,5 +221,133 @@
     "variants": [],
     "documents": [],
     "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "CoreWing",
+    "mcu_part": "STM32F405RGT6",
+    "imu_models": [
+      "ICM-42688-P",
+      "BMI270"
+    ],
+    "baro_models": [
+      "SPA06-003"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "microSD card (no onboard flash)",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "uart_count": 6,
+    "can_count": 0,
+    "marketing_name": "CoreWing F405 WING V2",
+    "weight_g": 40,
+    "dimensions_mm": {
+      "length": 52,
+      "width": 32,
+      "height": 17
+    },
+    "voltage_min_v": 10,
+    "voltage_max_v": 28,
+    "voltage_cells": "3-6S",
+    "bec_outputs": [
+      {
+        "rail": "FC/peripherals",
+        "volts": 5.2,
+        "amps": 4
+      },
+      {
+        "rail": "Servo (5/6/7.2V selectable, default 5V)",
+        "volts": 5,
+        "amps": 8
+      },
+      {
+        "rail": "VTX/CAM (5/9/12V selectable, default 9V)",
+        "volts": 9,
+        "amps": 2
+      }
+    ],
+    "notable_connectors": [
+      "USB-C",
+      "microSD slot",
+      "TELEM2/4 GH1.25 6P",
+      "HD VTX SH1.0 6P",
+      "Analog VTX SH1.0 4P",
+      "Analog camera SH1.0 4P",
+      "USB extender SH1.0 6P",
+      "GPS pads",
+      "S1-S11 pin header",
+      "ELRS/TBS receiver header",
+      "SBUS header"
+    ],
+    "pinout_notes": "12 PWM: S1-S11 on headers plus LED pad as PWM12; S11/LED are PWM only. USART1 goes to the wireless USB extender; USART2 RX is the inverted SBUS input; USART6 is serial RC.",
+    "wireless": "Optional/bundled Wireless USB Extender PRO: BLE and WiFi AP/STA (not on the FC board itself).",
+    "discrepancies": [
+      "CoreWing user manual V2.1 lists only ICM-42688-P as the Wing V2 IMU; hwdef, README and wiki also allow BMI270.",
+      "The 40 g weight includes the Wireless USB Extender PRO (manual); it is a stack weight, not the FC board alone.",
+      "ReadyMadeRC's listing gives SPL006-001 and BMI270; the manufacturer manual gives SPA06-003 and ICM-42688-P."
+    ],
+    "confidence": "high",
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CoreWingF405WingV2/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CoreWingF405WingV2/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-CoreWingF405WingV2.rst",
+      "https://docs.corewing.com/en/plane/manual/corewingf405wingv2.html",
+      "https://docs.corewing.com/pdfs/F405_WING_V2_EN_V2.1_2025-11-21.pdf",
+      "https://www.corewing.com/en/",
+      "https://www.corewing.com/en/products",
+      "https://www.readymaderc.com/products/details/87195-corewing-f405-wing-app-v2-fixed-wing-flight-controller-unsoldered-pins"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "ICM42688, BMI270",
+        "readme": "either by variant",
+        "wiki": "either by variant",
+        "manufacturer": "ICM-42688-P",
+        "agree": "partial"
+      },
+      {
+        "field": "baro_models",
+        "hwdef": "SPL06 driver",
+        "readme": "SPA06-003",
+        "wiki": "SPA06-003",
+        "manufacturer": "SPA06-003",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "6",
+        "readme": "6",
+        "wiki": "6",
+        "manufacturer": "6",
+        "agree": "agree"
+      },
+      {
+        "field": "voltage",
+        "hwdef": "",
+        "readme": "10-28V 3-6S",
+        "wiki": "10-28V 3-6S",
+        "manufacturer": "10-28V 3-6S",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": "",
+        "readme": "",
+        "wiki": "40",
+        "manufacturer": "40",
+        "agree": "agree"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": "",
+        "readme": "",
+        "wiki": "52x32x17",
+        "manufacturer": "52x32x17",
+        "agree": "agree"
+      }
+    ]
   }
 }

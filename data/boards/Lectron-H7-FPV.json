@@ -1,0 +1,270 @@
+{
+  "slug": "Lectron-H7-FPV",
+  "name": "Lectron-H7-FPV",
+  "platform": "chibios",
+  "manufacturer": "Lectron Technologies",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 4,
+    "uart_buses": [
+      "UART7",
+      "USART1",
+      "USART3",
+      "USART2"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C1",
+      "I2C4"
+    ],
+    "spi_count": 2,
+    "spi_buses": [
+      "SPI1",
+      "SPI2"
+    ],
+    "can_count": 0,
+    "can_buses": [],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 9,
+      "io": 0,
+      "total": 9
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 3,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "Telem1"
+      },
+      {
+        "serial": 2,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": true
+        },
+        "hint": "DEBUG"
+      },
+      {
+        "serial": 4,
+        "device": "USART2",
+        "usb": false,
+        "tx": null,
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "4in1 ESC telem"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-FPV/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Lectron Technologies",
+    "marketing_name": "Lectron H7 FPV",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "ICM-42688-P"
+    ],
+    "baro_models": [],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "16MB (W25Q128JV)",
+    "has_sdcard": true,
+    "has_baro": false,
+    "has_osd": true,
+    "weight_g": 9,
+    "dimensions_mm": {
+      "length": 35.97,
+      "width": 35.97,
+      "height": 7.79
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 3.5,
+    "voltage_cells": "4-12S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5
+      },
+      {
+        "rail": "12V",
+        "volts": 12
+      },
+      {
+        "rail": "3.3V",
+        "volts": 3.3
+      }
+    ],
+    "uart_count": 4,
+    "can_count": 0,
+    "notable_connectors": [
+      "8-pin 4-in-1 ESC connector",
+      "6-pin DEBUG (USART3 + SWD)",
+      "USB Type-C",
+      "2.54 mm solder pads for other signals"
+    ],
+    "pinout_notes": "RC input pad is marked RX5 but is a timer input, not a UART. 4 UARTs: TELEM1, GPS1, DEBUG, ESC telemetry (RX only).",
+    "discrepancies": [
+      "README states the CPU runs at 400 MHz; the Lectron Doc Center page states 480 MHz."
+    ],
+    "confidence": "high",
+    "field_checks": [
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H743",
+        "readme": "STM32H743",
+        "wiki": null,
+        "manufacturer": "STM32H743",
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "none",
+        "readme": "none",
+        "wiki": null,
+        "manufacturer": "none",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "4",
+        "readme": "4",
+        "wiki": null,
+        "manufacturer": "4 (SERIAL1-4)",
+        "agree": "agree"
+      },
+      {
+        "field": "blackbox_flash",
+        "hwdef": "W25Q128",
+        "readme": "W25Q128JV 16 MB",
+        "wiki": null,
+        "manufacturer": "W25Q128JV 16 MB",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-FPV/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-H7-FPV/README.md",
+      "https://lectronuser.github.io/Lectron-Doc-Center/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/flight-controller/h7-fpv/",
+      "https://lectronuser.github.io/Lectron-Doc-Center/flight-controller/h7-fpv/dimension/",
+      "https://lectrontech.com/"
+    ]
+  }
+}

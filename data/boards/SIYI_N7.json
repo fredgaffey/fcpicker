@@ -42,7 +42,7 @@
     },
     "ethernet": false,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
     "bdshot": false,
     "adc_inputs": 4,
@@ -205,8 +205,8 @@
     "tracker",
     "blimp"
   ],
-  "docs_url": "https://siyi.biz/siyi_file/N7/N7%20Autopilot%20User%20Manual%20(ArduPilot)%20v1.0.pdf",
-  "repo_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SIYI_N7/README.md",
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SIYI_N7/README.md",
+  "repo_url": null,
   "manual": {
     "status": "not_started",
     "manufacturer": null,

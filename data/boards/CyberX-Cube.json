@@ -1,0 +1,383 @@
+{
+  "slug": "CyberX-Cube",
+  "name": "CyberX-Cube",
+  "platform": "chibios",
+  "manufacturer": "CyberCraft International Limited",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "UART8",
+      "USART2",
+      "UART4",
+      "USART3"
+    ],
+    "i2c_count": 4,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C2",
+      "I2C3"
+    ],
+    "spi_count": 4,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI5"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 8,
+      "io": 8,
+      "total": 16
+    },
+    "ethernet": true,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 7,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": "PF8",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "telem3"
+      },
+      {
+        "serial": 6,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PH13",
+        "rx": "PH14",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "debug uart"
+      },
+      {
+        "serial": 8,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 3,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:iim42652",
+      "variant": null,
+      "slot": "SPI2/CS:SP2_CS2",
+      "chip_display": "IIM42652"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688-1",
+      "variant": null,
+      "slot": "SPI1/CS:SP1_CS1",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688-2",
+      "variant": null,
+      "slot": "SPI2/CS:SP2_CS1",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "BMP581",
+      "bus": "SPI:bmp581",
+      "variant": null,
+      "slot": "SPI3/CS:SP3_CS1",
+      "chip_display": "BMP581"
+    },
+    {
+      "chip": "ICP201XX",
+      "bus": "I2C:0:0x63",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IST8310",
+      "bus": "I2C:0:0x0F",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CyberX-Cube/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "CyberCraft International Limited",
+    "marketing_name": "CyberX-Cube",
+    "mcu_part": "STM32H743IIK6",
+    "imu_models": [
+      "IIM-42652",
+      "ICM-42688-P",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "BMP581",
+      "ICP-20100"
+    ],
+    "compass_models": [
+      "IST8310"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 95.4,
+    "dimensions_mm": {
+      "length": 85,
+      "width": 45,
+      "height": 29.8
+    },
+    "voltage_min_v": 4.5,
+    "voltage_max_v": 5.5,
+    "uart_count": 7,
+    "can_count": 2,
+    "notable_connectors": [
+      "USB-C",
+      "100 Mbps Ethernet",
+      "CAN1",
+      "CAN2",
+      "POWER C1/C2 (DroneCAN)",
+      "SPI6 (not enabled in standard firmware)",
+      "SBUS OUT",
+      "DSM/SBUS RC",
+      "AD&IO"
+    ],
+    "pinout_notes": "16 PWM (M1-M8 IO, A1-A8 FMU); A7-A8 PWM only. 7 UARTs includes FMU debug USART3.",
+    "discrepancies": [],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H743xx",
+        "readme": "STM32H743IIK6",
+        "wiki": null,
+        "manufacturer": "STM32H743IIK6 (PR #34775)",
+        "agree": "agree"
+      },
+      {
+        "field": "imu_models",
+        "hwdef": "IIM42652 + 2x ICM42688",
+        "readme": "IIM-42652 + 2x ICM-42688-P",
+        "wiki": null,
+        "manufacturer": "same (PR)",
+        "agree": "agree"
+      },
+      {
+        "field": "baro_models",
+        "hwdef": "BMP581 + ICP201XX",
+        "readme": "BMP581 + ICP-20100",
+        "wiki": null,
+        "manufacturer": "same (PR)",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
+        "wiki": null,
+        "manufacturer": "dual CAN (PR)",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/CyberX-Cube.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CyberX-Cube/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CyberX-Cube/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CyberX-Cube/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/pull/34775",
+      "https://github.com/PX4/PX4-Autopilot/pull/30146",
+      "http://int.woocoo.vip/"
+    ]
+  }
+}

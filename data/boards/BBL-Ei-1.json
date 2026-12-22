@@ -1,0 +1,385 @@
+{
+  "slug": "BBL-Ei-1",
+  "name": "BBL-Ei-1",
+  "platform": "chibios",
+  "manufacturer": "BABYLON-AUS",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H757xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART2",
+      "USART6",
+      "USART1",
+      "UART4",
+      "UART8",
+      "UART7",
+      "USART3"
+    ],
+    "i2c_count": 4,
+    "i2c_buses": [
+      "I2C3",
+      "I2C1",
+      "I2C2",
+      "I2C4"
+    ],
+    "spi_count": 4,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI4",
+      "SPI6"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 14,
+      "io": 0,
+      "total": 14
+    },
+    "ethernet": true,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 4,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 2,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PG14",
+        "rx": "PG9",
+        "rts": "PG8",
+        "cts": "PG15",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART6 is telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "USART1 is GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PD1",
+        "rx": "PD0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "UART4 GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "SBUS, DSM port"
+      },
+      {
+        "serial": 6,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART7 is telem3"
+      },
+      {
+        "serial": 7,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART3 for companion computer"
+      },
+      {
+        "serial": 8,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 2,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI4/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686_1",
+      "variant": null,
+      "slot": "SPI1/CS:ICM45686_1_CS",
+      "chip_display": "ICM45686_1"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686_2",
+      "variant": null,
+      "slot": "SPI6/CS:ICM45686_2_CS",
+      "chip_display": "ICM45686_2"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "MS5611",
+      "bus": "SPI:ms5611_imu",
+      "variant": null,
+      "slot": "SPI4/CS:MS5611_IMU_CS",
+      "chip_display": "MS5611"
+    },
+    {
+      "chip": "MS5611",
+      "bus": "SPI:ms5611_board",
+      "variant": null,
+      "slot": "SPI6/CS:MS5611_BOARD_CS",
+      "chip_display": "MS5611"
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "RM3100",
+      "bus": "SPI:rm3100-2",
+      "variant": null,
+      "slot": "SPI2/CS:RM3100_CS",
+      "chip_display": "RM3100"
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BBL-Ei-1/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "BABYLON-AUS",
+    "marketing_name": "BBL-Ei-1",
+    "mcu_part": "STM32H747XI",
+    "imu_models": [
+      "ICM-42688-P",
+      "ICM-45686",
+      "ICM-45686"
+    ],
+    "baro_models": [
+      "MS5611",
+      "MS5611"
+    ],
+    "compass_models": [
+      "RM3100"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 56,
+    "dimensions_mm": {
+      "length": 83.5,
+      "width": 48,
+      "height": 16
+    },
+    "voltage_min_v": 4.3,
+    "voltage_max_v": 5.4,
+    "uart_count": 7,
+    "can_count": 2,
+    "notable_connectors": [
+      "USB Type-C",
+      "JST-GH USB",
+      "10/100 Ethernet",
+      "CAN2",
+      "Power A (analog)",
+      "Power C (DroneCAN, CAN1)",
+      "GPS1 with safety switch and buzzer",
+      "GPS2",
+      "Two 20-pin companion computer connectors (A and B)",
+      "RC IN"
+    ],
+    "pinout_notes": "14 PWM (8 marked PWM1-8, 6 marked AUX1-6); outputs 13-14 PWM only. SERIAL5 RX tied to RC IN. USART3 goes to connectors A and B.",
+    "discrepancies": [
+      "The catalog shows STM32H757xx (from the hwdef MCU line) but the README says STM32H747XI, and the author confirmed in ArduPilot PR #34674 that the chip fitted is the STM32H747XI."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H757xx",
+        "readme": "STM32H747XI",
+        "wiki": null,
+        "manufacturer": "STM32H747XI (author, PR #34674)",
+        "agree": "disagree"
+      },
+      {
+        "field": "imu_models",
+        "hwdef": "ICM42688 + 2x ICM45686",
+        "readme": "ICM-42688-P + 2x ICM-45686",
+        "wiki": null,
+        "manufacturer": "same (PR)",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": "7 (PR)",
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "56",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "unknown"
+      }
+    ],
+    "sources_used": [
+      "data/boards/BBL-Ei-1.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BBL-Ei-1/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BBL-Ei-1/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BBL-Ei-1/defaults.parm",
+      "https://www.babylon-aus.com/",
+      "https://github.com/ArduPilot/ardupilot/pull/34674"
+    ]
+  }
+}

@@ -137,9 +137,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "UART5 (RC input), SERIAL5"
       },

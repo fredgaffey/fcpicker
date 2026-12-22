@@ -102,9 +102,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 5,
-          "name": "GPS",
-          "from_hwdef": false
+          "id": 15,
+          "name": "SBUS out",
+          "from_hwdef": true
         },
         "hint": "UART for SBUS out"
       },
@@ -118,9 +118,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 5,
-          "name": "GPS",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "UART for RCIN"
       },

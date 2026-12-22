@@ -196,8 +196,8 @@
     "tracker",
     "blimp"
   ],
-  "docs_url": "https://ardupilot.org/copter/docs/common-speedybeef405aio.html",
-  "repo_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ACNS-F405AIO/README.md",
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ACNS-F405AIO/README.md",
+  "repo_url": null,
   "manual": {
     "status": "not_started",
     "manufacturer": null,

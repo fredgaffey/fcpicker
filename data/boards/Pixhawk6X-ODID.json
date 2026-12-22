@@ -47,7 +47,7 @@
     },
     "ethernet": true,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
     "bdshot": true,
     "adc_inputs": 7,

@@ -2,7 +2,7 @@
   "slug": "SVehicle-E2-mini",
   "name": "SVehicle-E2-mini",
   "platform": "chibios",
-  "manufacturer": null,
+  "manufacturer": "S-Vehicle",
   "mcu": {
     "family": "STM32H7xx",
     "part": "STM32H743xx"
@@ -189,9 +189,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "uart6, RX only, RC input, if no IOMCU"
       }
@@ -268,5 +268,109 @@
     "variants": [],
     "documents": [],
     "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "S-Vehicle",
+    "marketing_name": "E2mini flight controller",
+    "mcu_part": "STM32H743IIK6",
+    "imu_models": [
+      "BMI088",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "BMP388"
+    ],
+    "compass_models": [
+      "BMM150"
+    ],
+    "blackbox_flash": "microSD card",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 41,
+    "dimensions_mm": {
+      "length": 60,
+      "width": 40
+    },
+    "voltage_cells": "2-14S",
+    "uart_count": 8,
+    "can_count": 2,
+    "notable_connectors": [
+      "USB-C",
+      "XT30 POWER input",
+      "100M Ethernet",
+      "TELEM1/2/3 with RTS/CTS",
+      "GPS&SAFETY",
+      "GPS2",
+      "UART4",
+      "DEBUG",
+      "IIC2",
+      "ADC",
+      "CAN1",
+      "CAN2",
+      "SBUS",
+      "microSD slot"
+    ],
+    "pinout_notes": "11 PWM (M1-M8, A1-A3); A1-A2 have no DShot. USART6 is RX only (RC input). Battery current monitor measures only the autopilot and peripheral draw.",
+    "discrepancies": [
+      "The maker's website brands itself VekoPilot (Weike Intelligent / \u552f\u79d1\u667a\u80fd); the README, ArduPilot and PX4 call the vendor S-Vehicle.",
+      "The maker's website says there are four sets of sensors; hwdef enables two IMUs, one barometer and one compass.",
+      "The maker's site states an H753 for the E2mini+ and other models; README and hwdef give STM32H743 for the E2-mini, and no chip-specific text for the E2mini itself was confirmed on the site."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SVehicle-E2-mini/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SVehicle-E2-mini/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SVehicle-E2-mini/E2mini-TOP-pinouts.png",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SVehicle-E2-mini/E2mini-pinouts-side.png",
+      "https://vekopilot.com/controller/E2mini",
+      "https://vekopilot.com/assets/index-DHa4Oflf.js",
+      "https://github.com/PX4/PX4-Autopilot/pull/28106",
+      "https://github.com/ArduPilot/ardupilot/pull/33328",
+      "https://vekopilot.com/"
+    ],
+    "field_checks": [
+      {
+        "field": "uart_count",
+        "hwdef": "8",
+        "readme": "8",
+        "wiki": "",
+        "manufacturer": "",
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
+        "wiki": "",
+        "manufacturer": "",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": "",
+        "readme": "41",
+        "wiki": "",
+        "manufacturer": "41",
+        "agree": "agree"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": "",
+        "readme": "40x60",
+        "wiki": "",
+        "manufacturer": "40x60",
+        "agree": "agree"
+      },
+      {
+        "field": "ethernet",
+        "hwdef": "yes",
+        "readme": "100M",
+        "wiki": "",
+        "manufacturer": "100M",
+        "agree": "agree"
+      }
+    ]
   }
 }

@@ -1,0 +1,363 @@
+{
+  "slug": "AeroStemH743V1",
+  "name": "AeroStemH743V1",
+  "platform": "chibios",
+  "manufacturer": "AeroStem Technology",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C2",
+      "I2C1"
+    ],
+    "spi_count": 2,
+    "spi_buses": [
+      "SPI1",
+      "SPI2"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 10,
+      "io": 0,
+      "total": 10
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 2,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART1 - UART1 pads (telemetry)"
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PA2",
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": "USART2 - UART2 pads and DJI O3/O4 connector"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "USART3 - GPS connector"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "UART4 - UART4 pads"
+      },
+      {
+        "serial": 5,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "UART6 - UART6 pads (RC input)"
+      },
+      {
+        "serial": 6,
+        "device": "UART7",
+        "usb": false,
+        "tx": null,
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "UART7 - RX7 on ESC connector (ESC telemetry)"
+      },
+      {
+        "serial": 7,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART8 - UART8 connector"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI2/CS:ACCEL_CS",
+      "chip_display": "BMI088"
+    },
+    {
+      "chip": "BMI270",
+      "bus": "SPI:bmi270",
+      "variant": null,
+      "slot": "SPI2/CS:BMI270_CS",
+      "chip_display": "BMI270"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "DPS310",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IST8310",
+      "bus": "I2C:ALL_EXTERNAL:0x0E",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "IST8310",
+      "bus": "I2C:ALL_INTERNAL:0x0E",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AeroStemH743V1/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "AeroStem Technology",
+    "marketing_name": "Aero H743 Flight Controller",
+    "mcu_part": "STM32H743VIT6",
+    "imu_models": [
+      "BMI088",
+      "BMI270"
+    ],
+    "baro_models": [
+      "DPS310"
+    ],
+    "compass_models": [
+      "IST8310"
+    ],
+    "osd_chip": "AT7456E",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 9,
+    "dimensions_mm": {
+      "length": 36,
+      "width": 36,
+      "height": 8
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 4,
+    "voltage_min_v": 6,
+    "voltage_max_v": 27,
+    "voltage_cells": "2-6S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 3
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB-C",
+      "ESC",
+      "GPS",
+      "DJI O3/O4 (SH1.0 6P)",
+      "CAN",
+      "FPV camera",
+      "MicroSD",
+      "SWD pads"
+    ],
+    "pinout_notes": "10 PWM; UART7 is RX-only ESC telemetry; UART2 shared between pads and DJI connector; RC on UART6; CAN connector pin order GND,5V,CANL,CANH (not Pixhawk order)",
+    "discrepancies": [
+      "The manufacturer page names the product Aero H743; the README calls it AeroH7.",
+      "The manufacturer page shows no price and says online checkout is unavailable.",
+      "hwdef sets SERIAL5 to RCIN; the catalog shows SERIAL5 protocol None."
+    ],
+    "confidence": "high",
+    "sources_used": [
+      "data/boards/AeroStemH743V1.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AeroStemH743V1/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AeroStemH743V1/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AeroStemH743V1/defaults.parm",
+      "https://aerostemtechnology.com/",
+      "https://aerostemtechnology.com/products/aero-h743"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "BMI088 + BMI270",
+        "readme": "BMI088 + BMI270",
+        "wiki": null,
+        "manufacturer": "BMI088 + BMI270",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7 (6 full + 1 RX-only)",
+        "wiki": null,
+        "manufacturer": "6 full + 1 RX-only",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "9",
+        "wiki": null,
+        "manufacturer": "9",
+        "agree": "agree"
+      },
+      {
+        "field": "bec_outputs",
+        "hwdef": null,
+        "readme": "9V 3A, 5V 3A",
+        "wiki": null,
+        "manufacturer": "9V 3A, 5V 3A",
+        "agree": "agree"
+      }
+    ]
+  }
+}

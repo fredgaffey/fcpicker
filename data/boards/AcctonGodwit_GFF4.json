@@ -1,0 +1,332 @@
+{
+  "slug": "AcctonGodwit_GFF4",
+  "name": "AcctonGodwit_GFF4",
+  "platform": "chibios",
+  "manufacturer": "Accton-IoT",
+  "mcu": {
+    "family": "STM32F4xx",
+    "part": "STM32F405xx"
+  },
+  "flash_kb": 1024,
+  "io": {
+    "uart_count": 5,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "UART5"
+    ],
+    "i2c_count": 1,
+    "i2c_buses": [
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 9,
+      "io": 0,
+      "total": 9
+    },
+    "ethernet": false,
+    "sdcard": false,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 2,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "USART1 (ESC Telemetry)"
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PA2",
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": "USART2 (GPS)"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PB10",
+        "rx": "PB11",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": "USART3 (TELEM and D-VTX connectors, digital VTX MSP DisplayPort)"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "UART4 (ELRS connector)"
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": null,
+        "rx": "PD2",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "UART5 (SBUS connector, default RC input)"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:imu1",
+      "variant": null,
+      "slot": "SPI1/CS:GYRO1_CS",
+      "chip_display": "IMU1"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "DPS310",
+      "bus": "I2C:0:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IST8310",
+      "bus": "I2C:0:0x0C",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "IST8310",
+      "bus": "I2C:ALL_EXTERNAL:0x0E",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AcctonGodwit_GFF4/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Accton-IoT",
+    "marketing_name": "Godwit FPV G-FF4",
+    "mcu_part": "STM32F405RGT6",
+    "imu_models": [
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "DPS368"
+    ],
+    "compass_models": [
+      "IST8310"
+    ],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "2Gbit SPI NAND (256MB)",
+    "has_sdcard": false,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 10,
+    "dimensions_mm": {
+      "length": 36,
+      "width": 36,
+      "height": 10
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 4,
+    "voltage_cells": "3-6S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 3
+      }
+    ],
+    "uart_count": 5,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB-C",
+      "JST-SH 10P ESC",
+      "JST-SH 6P PWM5-9",
+      "GPS",
+      "I2C",
+      "ELRS",
+      "SBUS",
+      "TELEM",
+      "D-VTX",
+      "CAN",
+      "VIDEO-IN",
+      "VIDEO-OUT",
+      "Buzzer"
+    ],
+    "pinout_notes": "9 PWM (PWM9 aux/NeoPixel); UART1 RX-only ESC telemetry; UART2 GPS; UART3 TELEM/D-VTX shared; UART4 ELRS; UART5 SBUS RX only; VIDEO-IN power pin is 9V",
+    "discrepancies": [
+      "The manufacturer sells two revisions: the G-FF4-B datasheet lists ICM-42688-P, while the current G-FF4-C datasheet (the one the Godwit index page links) lists LSM6DSK320X. The hwdef only probes an Invensense IMU, so a board with the LSM6DSK320X would not be supported by this target as written.",
+      "The G-FF4-C online documentation gives LSM6DSK320X in its hardware summary and ICM-42688-P in its firmware section.",
+      "Both datasheets call the AT7456E OSD optional, and the G-FF4-C ordering table lists only Non-OSD part numbers; hwdef and README include the OSD.",
+      "The hwdef UART assignment matches the README pin image and the G-FF4-C datasheet; the G-FF4-B datasheet pinout labels GPS UART3, D-VTX UART2 and ESC RX UART5.",
+      "hwdef sets SERIAL5 to RCIN; the catalog shows SERIAL5 protocol None."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/AcctonGodwit_GFF4.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AcctonGodwit_GFF4/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AcctonGodwit_GFF4/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AcctonGodwit_GFF4/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AcctonGodwit_GFF4/pin_definition.png",
+      "https://www.accton-iot.com/godwit/",
+      "https://www.accton-iot.com/godwit/g-ff4-b.html",
+      "https://www.accton-iot.com/godwit/g-ff4-c.html",
+      "https://www.accton-iot.com/godwit/assets/doc/DS-Godwit%20FPV%20G-FF4-B.pdf",
+      "https://www.accton-iot.com/godwit/assets/doc/DS-Godwit%20FPV%20G-FF4-C.pdf",
+      "https://www.accton-iot.com/godwitdoc/g-ff4-cdoc.html"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "Invensensev3",
+        "readme": "ICM-42688-P",
+        "wiki": null,
+        "manufacturer": "B: ICM-42688-P; C: LSM6DSK320X",
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "5",
+        "readme": "UART1-5",
+        "wiki": null,
+        "manufacturer": "5",
+        "agree": "agree"
+      },
+      {
+        "field": "has_osd",
+        "hwdef": "OSD on SPI2",
+        "readme": "AT7456E",
+        "wiki": null,
+        "manufacturer": "AT7456E optional",
+        "agree": "partial"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "10",
+        "wiki": null,
+        "manufacturer": "10",
+        "agree": "agree"
+      }
+    ]
+  }
+}

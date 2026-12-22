@@ -1,0 +1,353 @@
+{
+  "slug": "GEPRC_TAKER_H743MINI",
+  "name": "GEPRC_TAKER_H743MINI",
+  "platform": "chibios",
+  "manufacturer": "GEPRC",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "UART5",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C1",
+      "I2C2"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI2",
+      "SPI3",
+      "SPI4"
+    ],
+    "can_count": 0,
+    "can_buses": [],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 9,
+      "io": 0,
+      "total": 9
+    },
+    "ethernet": false,
+    "sdcard": false,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 2,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": "USART1: HD VTX connector / analog VTX control"
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "USART2: SBUS from HD VTX connector"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": true
+        },
+        "hint": "USART3: serial receiver"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "UART4: GPS"
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": null,
+        "rx": "PB5",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "UART5 RX-only: ESC telemetry from ESC connector"
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART7: SH1.0 connector"
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART8: onboard Bluetooth module"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI2/CS:ICM42688P_CS",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "LSM6DSV",
+      "bus": "SPI:lsm6dsv",
+      "variant": null,
+      "slot": "SPI2/CS:ICM42688P_CS",
+      "chip_display": "LSM6DSV"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "GEPRC",
+    "marketing_name": "GEPRC TAKER H743 MINI Flight Controller",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "ICM42688-P"
+    ],
+    "baro_models": [
+      "SPL06-001"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "16MB",
+    "has_sdcard": false,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 6.1,
+    "dimensions_mm": {
+      "length": 31.5,
+      "width": 30.5
+    },
+    "mounting_pattern_mm": "20x20",
+    "mounting_hole_dia_mm": 3,
+    "voltage_cells": "3-8S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "12V",
+        "volts": 12,
+        "amps": 2.5
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 0,
+    "notable_connectors": [
+      "USB-C",
+      "SH1.0-6P HD VTX",
+      "SH1.0-8P ESC",
+      "SH1.0-4P UART7"
+    ],
+    "pinout_notes": "M1-M4 on ESC connector, M5-M8 pads, PWM9 is the LED pad. UART8 is wired to the onboard Bluetooth module; UART5 is RX only (ESC telemetry).",
+    "wireless": "Bluetooth (on UART8)",
+    "discrepancies": [
+      "12V BEC current: GEPRC product page says 2.5A; README and the Rotorama stack manual say 3A.",
+      "Board size: GEPRC product page says 31x31 mm; README and the Rotorama manual say 31.5x30.5 mm.",
+      "README says an LSM6DSK320X may be fitted in place of the ICM42688-P; GEPRC page lists only ICM42688-P. Catalog labels the alternate LSM6DSV (driver name).",
+      "Catalog docs_url points at the wiki page common-geprc-taker-h743-bt, which describes a different product (TAKER H743 BT: MPU6000+ICM42688, 512MB logging, 30.5x30.5 mounting, 3-6S, target GEPRC_TAKER_H743).",
+      "Catalog shows SERIAL2 default MAVLink2; hwdef and README say RC input."
+    ],
+    "confidence": "high",
+    "sources_used": [
+      "data/boards/GEPRC_TAKER_H743MINI.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-geprc-taker-h743-bt.rst",
+      "https://geprc.com/product/geprc-taker-h743-mini-flight-controller/",
+      "https://www.rotorama.com/assets/docs/bf8658272b161587769429fe163fc6cd/41308-1/geprc-taker-h743-mini-60a-stack-manual-en.pdf",
+      "https://www.rotorama.de/assets/docs/6c9b07242554dedb9b3541ec40852cec/36657-1/taker-h743-bt-fc-manual.pdf",
+      "https://geprc.com"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "icm42688 or lsm6dsv",
+        "readme": "ICM42688-P or LSM6DSK320X",
+        "wiki": null,
+        "manufacturer": "ICM42688-P",
+        "agree": "partial"
+      },
+      {
+        "field": "blackbox_flash",
+        "hwdef": "jedec_nor",
+        "readme": "16MB",
+        "wiki": null,
+        "manufacturer": "16MB",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": "7",
+        "agree": "agree"
+      },
+      {
+        "field": "bec_outputs",
+        "hwdef": null,
+        "readme": "5V 3A, 12V 3A",
+        "wiki": null,
+        "manufacturer": "5V 3A, 12V 2.5A",
+        "agree": "partial"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": null,
+        "readme": "31.5x30.5",
+        "wiki": null,
+        "manufacturer": "31x31",
+        "agree": "partial"
+      }
+    ]
+  }
+}

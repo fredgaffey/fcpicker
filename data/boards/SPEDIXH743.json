@@ -75,9 +75,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 1,
+          "name": "MAVLink1",
+          "from_hwdef": true
         },
         "hint": "USART1 - Telem 1"
       },
@@ -91,9 +91,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "USART2 - RX/ELRS"
       },
@@ -107,9 +107,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 5,
-          "name": "GPS",
-          "from_hwdef": false
+          "id": 1,
+          "name": "MAVLink1",
+          "from_hwdef": true
         },
         "hint": "USART3 - Telem 2"
       },

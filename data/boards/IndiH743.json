@@ -1,0 +1,375 @@
+{
+  "slug": "IndiH743",
+  "name": "IndiH743",
+  "platform": "chibios",
+  "manufacturer": "8OL Robotics",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C1",
+      "I2C2"
+    ],
+    "spi_count": 4,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI4"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 11,
+      "io": 0,
+      "total": 11
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 3,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "TELEM1 (USART1 / SERIAL1)"
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "TELEM2 (USART2 / SERIAL2)"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 44,
+          "name": "IRC Tramp",
+          "from_hwdef": true
+        },
+        "hint": "Analog VTX (IRC Tramp on TX) / Digital VTX (MSP on TX+RX); only TX is shared"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PB9",
+        "rx": "PB8",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "RC input (UART4 / SERIAL4)"
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": null,
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "Digital VTX SBUS / RC (USART6 RX on DV connector / SERIAL6)"
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "ESC telemetry (UART7 / SERIAL7); NODMA frees DMA for BIDIR DShot"
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": "GPS1 (UART8 / SERIAL8)"
+      },
+      {
+        "serial": 9,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "BMI088",
+      "bus": "SPI:imu0_a",
+      "variant": null,
+      "slot": "SPI1/CS:BMI088_1_A_CS",
+      "chip_display": "IMU0"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI4/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "DPS310",
+      "bus": "I2C:1:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/IndiH743/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "8OL Robotics",
+    "marketing_name": "Indi H7 Flight Controller",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "BMI088",
+      "ICM-42688-P or ICM-45686"
+    ],
+    "baro_models": [
+      "DPS310"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "dimensions_mm": {
+      "length": 42.4,
+      "width": 39.5,
+      "height": 9
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "voltage_cells": "2-6S",
+    "voltage_min_v": 7.4,
+    "voltage_max_v": 25.2,
+    "bec_outputs": [
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 1.2
+      },
+      {
+        "rail": "4V5",
+        "volts": 4.5,
+        "amps": 0.8
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "CAN (JST-GH)",
+      "2x 8-pin ESC (JST-SH)",
+      "GPS",
+      "analog VTX",
+      "digital VTX",
+      "CAM",
+      "UART1/2/4",
+      "I2C1",
+      "USB-C",
+      "microSD"
+    ],
+    "pinout_notes": "10 PWM plus RGB LED pad (PWM11). UART6 and UART7 are RX only. SPI3 pads for PixArt optical flow. Analog and digital VTX share UART3 TX.",
+    "discrepancies": [
+      "Input voltage: 8OL store says 2S-6S (7.4-25.2 V); README says 2S-8S.",
+      "Biji Pathfinders listing differs from 8OL and README: 8 PWM, 9 g, 38.56x38.7x7.7 mm, 4 mm mounting hole, 5V 2.5A and 12V 2.5A BECs. It may describe an earlier revision.",
+      "Catalog shows SERIAL3 and SERIAL4 default GPS; hwdef says Tramp and RC input.",
+      "Catalog displays the BMI088 as 'IMU0' (SPIDEV alias) instead of the chip name."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/IndiH743.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/IndiH743/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/IndiH743/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/IndiH743/defaults.parm",
+      "https://shop.8olrobotics.com/",
+      "https://shop.8olrobotics.com/products/indi-h7-flight-controller",
+      "https://bijipathfinders.com/product/indi-h7-flight-controller/",
+      "https://shop.8olrobotics.com"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "BMI088 + Invensensev3",
+        "readme": "BMI088 + ICM-42688-P/ICM-45686",
+        "wiki": null,
+        "manufacturer": "BMI088 + ICM-42688/ICM-45686",
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "1",
+        "readme": "1",
+        "wiki": null,
+        "manufacturer": "1",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": "7",
+        "agree": "agree"
+      },
+      {
+        "field": "voltage_cells",
+        "hwdef": null,
+        "readme": "2S-8S",
+        "wiki": null,
+        "manufacturer": "2S-6S",
+        "agree": "disagree"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": null,
+        "readme": "42.4x39.5x9",
+        "wiki": null,
+        "manufacturer": "42.4x39.5x9",
+        "agree": "agree"
+      }
+    ]
+  }
+}

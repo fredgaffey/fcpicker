@@ -1,0 +1,328 @@
+{
+  "slug": "FlyingMoonH743P",
+  "name": "FlyingMoonH743P",
+  "platform": "chibios",
+  "manufacturer": "FlyingMoon",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 5,
+    "uart_buses": [
+      "USART1",
+      "UART4",
+      "USART2",
+      "USART3",
+      "UART5"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C1",
+      "I2C2"
+    ],
+    "spi_count": 2,
+    "spi_buses": [
+      "SPI1",
+      "SPI2"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 16,
+      "io": 0,
+      "total": 16
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 6,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART1 for telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PC10",
+        "rx": "PC11",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "UART4 for telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "USART2 for primary GPS"
+      },
+      {
+        "serial": 4,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "USART3 for second GPS"
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "ADIS16607",
+      "bus": "SPI:adis16607",
+      "variant": null,
+      "slot": "SPI1/CS:CS_45686_ADIS",
+      "chip_display": "ADIS16607"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:CS_42688",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686",
+      "variant": null,
+      "slot": "SPI1/CS:CS_45686_ADIS",
+      "chip_display": "ICM45686"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:iim42653",
+      "variant": null,
+      "slot": "SPI1/CS:CS_42653",
+      "chip_display": "IIM42653"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "BMP581",
+      "bus": "SPI:bmp581",
+      "variant": null,
+      "slot": "SPI1/CS:CS_BARO1",
+      "chip_display": "BMP581"
+    },
+    {
+      "chip": "DPS310",
+      "bus": "SPI:dps368",
+      "variant": null,
+      "slot": "SPI1/CS:CS_BARO2",
+      "chip_display": "DPS368"
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "RM3100",
+      "bus": "SPI:rm3100",
+      "variant": null,
+      "slot": "SPI1/CS:CS_RM3100",
+      "chip_display": "RM3100"
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/FlyingMoonH743P/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "FlyingMoon",
+    "marketing_name": "FlyingMoonH743P",
+    "mcu_part": "STM32H743VIT6",
+    "imu_models": [
+      "ADIS-16607 or ICM-45686",
+      "ICM-42688-P",
+      "IIM-42653"
+    ],
+    "baro_models": [
+      "BMP581",
+      "DPS368"
+    ],
+    "compass_models": [
+      "RM3100"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "dimensions_mm": {
+      "length": 88,
+      "width": 88
+    },
+    "voltage_min_v": 8,
+    "voltage_max_v": 60,
+    "uart_count": 5,
+    "can_count": 2,
+    "notable_connectors": [
+      "MAIN 44-way high-density D-sub",
+      "XT60 POWER",
+      "USB-C",
+      "TELEM (4-pin)",
+      "I2C (6-pin)",
+      "2x SMA antenna (GPS0/GPS1)",
+      "IMU 12-pin FPC",
+      "microSD",
+      "pitot static/dynamic ports"
+    ],
+    "pinout_notes": "16 PWM; one UART is wired to the onboard UM982 and UART5 is not broken out. Onboard MS4525DO airspeed sensor. IMUs and compass are on a separate sub-board. Power sense is from an external module.",
+    "wireless": "UM982 dual-antenna RTK GNSS receiver (receive only)",
+    "discrepancies": [
+      "README says three IMUs are fitted; the catalog lists four entries because ADIS-16607 and ICM-45686 are alternates on one chip-select.",
+      "README says the ADIS-16607 (tactical) variant has not been built or tested yet.",
+      "README says 400 MHz processor clock."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/FlyingMoonH743P.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/FlyingMoonH743P/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/FlyingMoonH743P/README.md",
+      "https://www.zkuav.com/"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "ADIS16607/ICM45686 shared CS, ICM42688, IIM42653",
+        "readme": "same, 3 fitted",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "5",
+        "readme": "5 (1 to UM982, 1 not broken out)",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "dimensions_mm",
+        "hwdef": null,
+        "readme": "88x88",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "unknown"
+      }
+    ]
+  }
+}

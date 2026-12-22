@@ -1,0 +1,416 @@
+{
+  "slug": "ZeroOneX9",
+  "name": "ZeroOneX9",
+  "platform": "chibios",
+  "manufacturer": "ZeroOne",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "UART8",
+      "USART2",
+      "UART4",
+      "USART3"
+    ],
+    "i2c_count": 4,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C2",
+      "I2C3"
+    ],
+    "spi_count": 4,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI5"
+    ],
+    "can_count": 2,
+    "can_buses": [
+      "CAN1",
+      "CAN2"
+    ],
+    "canfd": true,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 8,
+      "io": 8,
+      "total": 16
+    },
+    "ethernet": true,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 7,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": "PF8",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": "telem3"
+      },
+      {
+        "serial": 6,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PH13",
+        "rx": "PH14",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "debug uart"
+      },
+      {
+        "serial": 8,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 3,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:iim4265x_1",
+      "variant": null,
+      "slot": "SPI2/CS:IMU1_CS",
+      "chip_display": "IIM4265X_1"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:iim4265x_2",
+      "variant": null,
+      "slot": "SPI3/CS:IMU2_CS",
+      "chip_display": "IIM4265X_2"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:iim4265x_3",
+      "variant": null,
+      "slot": "SPI1/CS:IMU3_CS",
+      "chip_display": "IIM4265X_3"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "ICP201XX",
+      "bus": "I2C:0:0x64",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "ICP201XX",
+      "bus": "I2C:2:0x63",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "BMP581",
+      "bus": "I2C:0:0x47",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "SPL06",
+      "bus": "I2C:2:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "RM3100",
+      "bus": "I2C:0:0x20",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX9/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "ZeroOne",
+    "marketing_name": "ZeroOne X9 (X9 and X9 Core)",
+    "mcu_part": "STM32H753IIK6",
+    "imu_models": [
+      "IIM42652"
+    ],
+    "baro_models": [
+      "ICP-20100",
+      "BMP581",
+      "SPL06"
+    ],
+    "compass_models": [
+      "RM3100"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 72,
+    "dimensions_mm": {
+      "length": 38.8,
+      "width": 38.8,
+      "height": 38.8
+    },
+    "voltage_min_v": 4.5,
+    "voltage_max_v": 5.4,
+    "uart_count": 7,
+    "can_count": 2,
+    "notable_connectors": [
+      "USB-C",
+      "microSD",
+      "Ethernet",
+      "CAN1/CAN2",
+      "2x power inputs",
+      "TELEM1/2",
+      "GPS1/2",
+      "I2C",
+      "SBUS in/out",
+      "DF17 core connectors"
+    ],
+    "pinout_notes": "Three IIM42652 (two vibration isolated). Two barometers: 2x ICP-20100, or BMP581 + SPL06. 16 PWM (8 IOMCU + 8 FMU), 14 on the baseboard. SERIAL5-7 and safety switch only on the core connector. X9 Core without baseboard: 57.5 g, 38.8x38.8x26.5 mm.",
+    "discrepancies": [
+      "Catalog docs_url points to the ZeroOne X6/X6 Pro wiki page, which describes a different product.",
+      "Catalog lists four barometers; README and vendor manual say two per board, in either of two fitments.",
+      "Catalog IMU display name 'IIM4265X_n' is an SPI alias; README and vendor manual say IIM42652.",
+      "Catalog MCU STM32H743xx is the build target; README and vendor manual say STM32H753.",
+      "Vendor manual names the second barometer SPL07; hwdef and README say SPL06.",
+      "Vendor spec table gives 4 UARTs on the interface baseboard; hwdef/README define 7 UARTs on the core.",
+      "PX4 PR 29763 text says IIM42653 with IIM42652 fallback; vendor manual and README say IIM42652."
+    ],
+    "confidence": "high",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "3x IIM4265x",
+        "readme": "3x IIM42652",
+        "wiki": null,
+        "manufacturer": "3x IIM42652",
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "4 declared",
+        "readme": "2x ICP20100 or BMP581+SPL06",
+        "wiki": null,
+        "manufacturer": "2x ICP-20100 or BMP581+SPL07",
+        "agree": "partial"
+      },
+      {
+        "field": "compass",
+        "hwdef": "RM3100",
+        "readme": "RM3100",
+        "wiki": null,
+        "manufacturer": "RM3100",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": 7,
+        "readme": 7,
+        "wiki": null,
+        "manufacturer": "4 on baseboard",
+        "agree": "partial"
+      },
+      {
+        "field": "can_count",
+        "hwdef": 2,
+        "readme": 2,
+        "wiki": null,
+        "manufacturer": 2,
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": 72,
+        "wiki": null,
+        "manufacturer": 72,
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/ZeroOneX9.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX9/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX9/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX9/defaults.parm",
+      "https://01aero.com/product/x9/",
+      "https://docs.01aero.cn/docs/JfRLkT8E",
+      "https://github.com/ArduPilot/ardupilot/pull/33433",
+      "https://github.com/PX4/PX4-Autopilot/pull/29763",
+      "https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-zeroonex6.rst",
+      "https://01aero.com/"
+    ]
+  }
+}

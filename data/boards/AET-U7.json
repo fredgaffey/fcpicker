@@ -1,0 +1,384 @@
+{
+  "slug": "AET-U7",
+  "name": "AET-U7",
+  "platform": "chibios",
+  "manufacturer": "AeroEggTech",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "USART6",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C2",
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI2",
+      "SPI3",
+      "SPI4"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 13,
+      "io": 0,
+      "total": 13
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 6,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART2 (NODMA: free DMA for IMU SPI / DShot timers)"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PB9",
+        "rx": "PB8",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "UART4 (NODMA: free DMA for IMU SPI / DShot timers)"
+      },
+      {
+        "serial": 5,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": "PE9",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART8 (NODMA: free DMA for IMU SPI / DShot timers)"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686",
+      "variant": null,
+      "slot": "SPI2/CS:IMU2_CS",
+      "chip_display": "ICM45686"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688_0",
+      "variant": null,
+      "slot": "SPI3/CS:IMU3_CS",
+      "chip_display": "ICM42688_0"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688_1",
+      "variant": null,
+      "slot": "SPI4/CS:IMU4_CS",
+      "chip_display": "ICM42688_1"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "ICP201XX",
+      "bus": "I2C:0:0x64",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IST8310",
+      "bus": "I2C:ALL_INTERNAL:0x0E",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-U7/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "AeroEggTech",
+    "marketing_name": "AET-U7",
+    "mcu_part": "STM32H753",
+    "imu_models": [
+      "ICM-45686",
+      "ICM-42688"
+    ],
+    "baro_models": [
+      "ICP-20100",
+      "SPL06"
+    ],
+    "compass_models": [
+      "IST8310"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "dimensions_mm": {
+      "length": 85,
+      "width": 52,
+      "height": 21
+    },
+    "voltage_max_v": 50.4,
+    "voltage_cells": "up to 12S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 5
+      },
+      {
+        "rail": "VX servo (5V or 7.2V)",
+        "volts": 5,
+        "amps": 5
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB-C",
+      "CAN1 and CAN2 connectors (both on CAN1)",
+      "MicroSD",
+      "PMU connector",
+      "GPS(U2)",
+      "GPS(U3)"
+    ],
+    "pinout_notes": "Three IMUs (one ICM-45686, two ICM-42688); 12 outputs plus PWM13 WS2812; GPS1 defaults to GPS(U3); RC on USART6; two battery monitor inputs; PMU current sensor 120A, 60V transient",
+    "discrepancies": [
+      "hwdef and catalog use the STM32H743xx target; README says the chip is an STM32H753.",
+      "hwdef defines a second battery monitor (BATT2 pins) and the README describes two; the catalog has power.monitor_inputs = 1.",
+      "hwdef sets DEFAULT_SERIAL6_PROTOCOL to RCIN; the catalog shows SERIAL6 protocol None.",
+      "A reseller (rcdrone.top, seen only as search-result text; the page returned 403) gave 52 g and a garbled size; weight is therefore omitted."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/AET-U7.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-U7/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-U7/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-U7/defaults.parm",
+      "https://www.aeroeggtech.com/",
+      "https://doc.aeroeggtech.com/books/aet-u7",
+      "https://doc.aeroeggtech.com/books/aet-u7/page/u7",
+      "WebSearch result text for rcdrone.top AET-U7 listing"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "ICM45686 + 2x ICM42688",
+        "readme": "ICM-45686 + dual ICM-42688",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H743xx target",
+        "readme": "STM32H753",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "1",
+        "readme": "1",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      }
+    ]
+  }
+}

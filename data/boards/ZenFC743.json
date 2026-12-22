@@ -2,7 +2,7 @@
   "slug": "ZenFC743",
   "name": "ZenFC743",
   "platform": "chibios",
-  "manufacturer": null,
+  "manufacturer": "Zenithra Tech",
   "mcu": {
     "family": "STM32H7xx",
     "part": "STM32H743xx"
@@ -139,9 +139,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "USART6 - Serial 5"
       },
@@ -242,5 +242,121 @@
     "variants": [],
     "documents": [],
     "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Zenithra Tech",
+    "marketing_name": "ZenFC H743",
+    "mcu_part": "STM32H743VIT6",
+    "imu_models": [
+      "BMI088"
+    ],
+    "baro_models": [
+      "BMP388"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "microSD card",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 9,
+    "dimensions_mm": {
+      "length": 35,
+      "width": 35,
+      "height": 8
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 4,
+    "voltage_cells": "2-6S",
+    "bec_outputs": [
+      {
+        "rail": "9V",
+        "volts": 9,
+        "amps": 3
+      },
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "JST SH connectors",
+      "USB-C",
+      "ESC1",
+      "ESC2",
+      "GPS1 (UART1+I2C1)",
+      "I2C2",
+      "TLM1/DJIO3 (UART5)",
+      "TLM2",
+      "TLM3",
+      "TLM4",
+      "RCIN",
+      "CAN",
+      "DEBUG (SWD)",
+      "VIDEO IN",
+      "VIDEO OUT",
+      "microSD slot"
+    ],
+    "pinout_notes": "TLM1 and DJIO3 share UART5. UART8 is RX only on the ESC1 connector (telemetry). DJIO3 SBUS shares RX6 with RCIN. Video connectors supply 9V.",
+    "discrepancies": [
+      "Zenithra's product page calls the board 'ZenFC H743 V2' with 3S-6S input; README and PX4 docs call it ZenFC H743 with 2S-6S.",
+      "Zenithra's product page shows no price or availability, so retail sale is unconfirmed."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZenFC743/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZenFC743/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZenFC743/zenfc_h743_pinouts_front.png",
+      "https://www.zenithratech.com/solutions/components",
+      "https://www.zenithratech.com/solutions/components/flight-controller",
+      "https://docs.px4.io/main/en/flight_controller/zenfc_h743",
+      "https://www.zenithratech.com/"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "2x BMI088",
+        "readme": "2x BMI088",
+        "wiki": "",
+        "manufacturer": "dual BMI088",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": "",
+        "manufacturer": "7",
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "1",
+        "readme": "1",
+        "wiki": "",
+        "manufacturer": "1",
+        "agree": "agree"
+      },
+      {
+        "field": "voltage",
+        "hwdef": "",
+        "readme": "2-6S",
+        "wiki": "",
+        "manufacturer": "3-6S",
+        "agree": "partial"
+      },
+      {
+        "field": "mounting_pattern_mm",
+        "hwdef": "",
+        "readme": "30.5",
+        "wiki": "",
+        "manufacturer": "30.5",
+        "agree": "agree"
+      }
+    ]
   }
 }

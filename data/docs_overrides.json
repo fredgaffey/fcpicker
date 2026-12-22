@@ -38,5 +38,9 @@
   "IFLIGHT_2RAW_H7": "https://ardupilot.org/copter/docs/common-iflight-thunder-H7.html",
   "ReaperF745": "https://ardupilot.org/copter/docs/common-foxeerf745aio.html",
   "JHEMCUF405WING": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/JHEMCUF405WING/Readme.md",
+  "ZeroOneX9": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX9/README.md",
+  "AET-H743-Basic-V2": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/AET-H743-Basic-V2/README.md",
+  "GEPRC_TAKER_H743MINI": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/README.md",
+  "SIYI_N7": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SIYI_N7/README.md",
   "Airvolute-DCS2": "https://ardupilot.org/copter/docs/common-airvolute-DroneCore-Suite.html"
 }

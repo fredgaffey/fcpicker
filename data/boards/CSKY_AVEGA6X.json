@@ -1,11 +1,11 @@
 {
-  "slug": "Lectron-Pi5-H7",
-  "name": "Lectron-Pi5-H7",
+  "slug": "CSKY_AVEGA6X",
+  "name": "CSKY_AVEGA6X",
   "platform": "chibios",
-  "manufacturer": "Lectron",
+  "manufacturer": "CSKY",
   "mcu": {
     "family": "STM32H7xx",
-    "part": "STM32H753xx"
+    "part": "STM32H743xx"
   },
   "flash_kb": 2048,
   "io": {
@@ -21,18 +21,17 @@
     ],
     "i2c_count": 4,
     "i2c_buses": [
+      "I2C4",
       "I2C1",
       "I2C2",
-      "I2C3",
-      "I2C4"
+      "I2C3"
     ],
-    "spi_count": 5,
+    "spi_count": 4,
     "spi_buses": [
       "SPI1",
       "SPI2",
       "SPI3",
-      "SPI5",
-      "SPI6"
+      "SPI5"
     ],
     "can_count": 2,
     "can_buses": [
@@ -40,7 +39,7 @@
       "CAN2"
     ],
     "canfd": false,
-    "usb_count": 1,
+    "usb_count": 2,
     "pwm": {
       "fmu": 8,
       "io": 8,
@@ -48,10 +47,10 @@
     },
     "ethernet": true,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
-    "bdshot": false,
-    "adc_inputs": 5,
+    "bdshot": true,
+    "adc_inputs": 7,
     "serial_ports": [
       {
         "serial": 0,
@@ -83,7 +82,7 @@
           "name": "MAVLink2",
           "from_hwdef": false
         },
-        "hint": "Telem1"
+        "hint": "telem1"
       },
       {
         "serial": 2,
@@ -99,7 +98,7 @@
           "name": "MAVLink2",
           "from_hwdef": false
         },
-        "hint": "Telem2"
+        "hint": "telem2"
       },
       {
         "serial": 3,
@@ -143,11 +142,11 @@
         "cts": "PD3",
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": true
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
         },
-        "hint": "Telem3"
+        "hint": "telem3"
       },
       {
         "serial": 6,
@@ -159,11 +158,11 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": true
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
         },
-        "hint": "External (uart4)"
+        "hint": null
       },
       {
         "serial": 7,
@@ -175,11 +174,27 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": true
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
         },
         "hint": "debug uart"
+      },
+      {
+        "serial": 8,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
       }
     ]
   },
@@ -191,37 +206,51 @@
   "imus": [
     {
       "chip": "Invensensev3",
-      "bus": "SPI:icm42670_fmu",
+      "bus": "SPI:icm45686",
       "variant": null,
-      "slot": "SPI1/CS:SP1_CS1",
-      "chip_display": "ICM42670_FMU"
+      "slot": "SPI2/CS:SP2_CS1",
+      "chip_display": "ICM45686"
+    },
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI3/CS:SP3_CS1",
+      "chip_display": "BMI088"
     },
     {
       "chip": "Invensensev3",
-      "bus": "SPI:icm42670_sens",
+      "bus": "SPI:icm42670",
       "variant": null,
-      "slot": "SPI2/CS:SP2_CS1",
-      "chip_display": "ICM42670_SENS"
+      "slot": "SPI1/CS:SP1_CS1",
+      "chip_display": "ICM42670"
     },
     {
-      "chip": "BMI270",
-      "bus": "SPI:bmi270",
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686-2",
       "variant": null,
       "slot": "SPI3/CS:SP3_CS1",
-      "chip_display": "BMI270"
+      "chip_display": "ICM45686"
     }
   ],
   "baros": [
     {
       "chip": "BMP388",
-      "bus": "I2C:1:0x77",
+      "bus": "I2C:0:0x76",
       "variant": null,
       "slot": null,
       "chip_display": null
     },
     {
-      "chip": "BMP388",
-      "bus": "I2C:3:0x77",
+      "chip": "ICP201XX",
+      "bus": "I2C:2:0x63",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "ICP201XX",
+      "bus": "I2C:2:0x64",
       "variant": null,
       "slot": null,
       "chip_display": null
@@ -229,8 +258,8 @@
   ],
   "compasses": [
     {
-      "chip": "BMM350",
-      "bus": "I2C:3:0x14",
+      "chip": "BMM150",
+      "bus": "I2C:0:0x10",
       "variant": null,
       "slot": null,
       "chip_display": null
@@ -250,11 +279,11 @@
     "tracker",
     "blimp"
   ],
-  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-H7/README.md",
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CSKY_AVEGA6X/README.md",
   "repo_url": null,
   "manual": {
     "status": "not_started",
-    "manufacturer": "Lectron Technologies",
+    "manufacturer": null,
     "form_factor": null,
     "mounting": null,
     "assembly": null,
@@ -270,133 +299,110 @@
     "notes": null
   },
   "ai": {
-    "source": "fc-verify-enrich workflow: hwdef+README+local-wiki+manufacturer cross-correlation; input voltage from retailer listing (vendor page not found)",
-    "manufacturer": "Lectron",
-    "marketing_name": "Lectron Pi5 Autopilot",
-    "family": "Pixhawk FMUv6X",
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "CSKY",
+    "marketing_name": "Avega Pixhawk 6X",
     "mcu_part": "STM32H753",
     "imu_models": [
-      "ICM42670P",
-      "ICM42670P",
-      "BMI270"
+      "ICM-45686",
+      "ICM-42688",
+      "BMI088"
     ],
     "baro_models": [
-      "BMP390",
-      "BMP390"
+      "ICP20100",
+      "ICP20100",
+      "BMP388"
     ],
     "compass_models": [
-      "BMM350"
+      "BMM150"
     ],
-    "osd_chip": null,
-    "blackbox_flash": null,
     "has_sdcard": true,
-    "weight_g": 162.4,
-    "mounting_pattern_mm": null,
-    "mounting_hole_dia_mm": null,
-    "voltage_cells": "3-6S",
-    "voltage_min_v": 9,
-    "voltage_max_v": 26,
-    "bec_outputs": [
-      {
-        "rail": "5V",
-        "volts": 5,
-        "amps": 5
-      }
-    ],
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 30,
+    "dimensions_mm": {
+      "length": 38.8,
+      "width": 31.8,
+      "height": 22.4
+    },
     "uart_count": 7,
     "can_count": 2,
     "notable_connectors": [
-      "XT30 power input",
-      "USB Type-C (OTG)",
-      "microSD",
-      "100-Mbps FMU Ethernet",
-      "1-Gbps CM5 Ethernet",
-      "CAN bus port",
-      "GPS1 (Full GPS)",
-      "GPS2 (Basic GPS)",
-      "SBUS/RC input",
-      "SPI6 external (2x CS)",
-      "2x CSI camera (22-pin FFC)",
-      "M.2 Key-M (2230/2242)"
+      "USB-C",
+      "JST-GH USB",
+      "100 Mbps Ethernet",
+      "2x CAN",
+      "2x GPS",
+      "2x SMBus power",
+      "AD & IO",
+      "DSM/Spektrum",
+      "RC IN",
+      "2x SWD debug"
     ],
-    "has_baro": true,
-    "has_osd": false,
-    "wireless": null,
-    "pinout_notes": "Pixhawk FMUv6X-compatible FMU (STM32H753) plus STM32F103 IOMCU, paired with a Raspberry Pi CM5 companion computer on one board.",
+    "pinout_notes": "8 IOMCU + 8 FMU PWM outputs. Weight and dimensions given are for the FMU module; the standard baseboard is 65 g, 47.5 x 97.5 x 17.1 mm.",
+    "discrepancies": [
+      "csky.space lists the FMU as STM32H753; the README and hwdef say STM32H743.",
+      "csky.space lists ICM-45686, ICM-42688 and BMI088; the README lists Rev1 as ICM45686, BMI088, ICM42670 and Rev2 as 2x ICM45686, and the hwdef has no ICM42688 device name (the ArduPilot Invensensev3 driver may cover it, but which part ships is unconfirmed).",
+      "csky.space lists one ICP20100 entry; the README and hwdef list two ICP201xx barometers.",
+      "The catalog holds four IMU probe lines; no revision has more than three (Rev2 has two)."
+    ],
+    "confidence": "medium",
     "field_checks": [
       {
-        "field": "mcu",
-        "hwdef": "STM32H753xx",
-        "readme": "STM32H753",
+        "field": "mcu_part",
+        "hwdef": "STM32H743xx",
+        "readme": "STM32H743",
         "wiki": null,
-        "manufacturer": null,
-        "agree": "agree"
-      },
-      {
-        "field": "imu",
-        "hwdef": "Invensensev3 x2 + BMI270",
-        "readme": "ICM-42670-P x2 + BMI270",
-        "wiki": null,
-        "manufacturer": null,
-        "agree": "agree"
-      },
-      {
-        "field": "baro",
-        "hwdef": "BMP388 x2 (I2C)",
-        "readme": "BMP390 x2",
-        "wiki": null,
-        "manufacturer": null,
+        "manufacturer": "STM32H753",
         "agree": "disagree"
       },
       {
-        "field": "weight",
-        "hwdef": null,
-        "readme": "162.4 g (with IMU-01 board, CM5 Lite, SD cards)",
+        "field": "imu_models",
+        "hwdef": "ICM45686, BMI088, ICM42670, ICM45686 (alt)",
+        "readme": "Rev1: ICM45686, BMI088, ICM42670; Rev2: 2x ICM45686",
         "wiki": null,
-        "manufacturer": null,
-        "agree": "unknown"
+        "manufacturer": "ICM-45686, ICM-42688, BMI088",
+        "agree": "disagree"
       },
       {
-        "field": "dimensions",
-        "hwdef": null,
-        "readme": "118.9 x 67.1 x 30.1 mm",
+        "field": "baro_models",
+        "hwdef": "BMP388 + 2x ICP201XX",
+        "readme": "BMP388 + 2x ICP201xx",
         "wiki": null,
-        "manufacturer": null,
-        "agree": "unknown"
-      },
-      {
-        "field": "uart_count",
-        "hwdef": "7 (SERIAL_ORDER, excl. OTG1) + USART6 IOMCU-internal",
-        "readme": "table lists SERIAL1-7 (7); Interfaces bullet says 6x UART/USART ports",
-        "wiki": null,
-        "manufacturer": null,
+        "manufacturer": "ICP20100 & BMP388",
         "agree": "partial"
       },
       {
-        "field": "voltage",
-        "hwdef": null,
-        "readme": "9-26 VDC (3S-6S LiPo)",
+        "field": "can_count",
+        "hwdef": "2",
+        "readme": "2",
         "wiki": null,
-        "manufacturer": null,
-        "agree": "unknown"
+        "manufacturer": "2",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7 + IOMCU",
+        "readme": "7 + IOMCU",
+        "wiki": null,
+        "manufacturer": "not totalled",
+        "agree": "partial"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "30 (FMU)",
+        "wiki": null,
+        "manufacturer": "30 (FMU)",
+        "agree": "agree"
       }
     ],
-    "discrepancies": [
-      "hwdef defines BARO BMP388 on I2C:1 and I2C:3, but README Sensors section states Dual Bosch BMP390 barometers.",
-      "hwdef defines both CAN1 and CAN2 pin mappings, but README Interfaces section lists only '1x CAN bus port'.",
-      "README Interfaces bullet says '6x UART/USART based ports' while the UART Mapping table lists 7 (SERIAL1-SERIAL7, excluding USB).",
-      "Stated weight (162.4 g) is with Lectron IMU-01 sensor board, CM5 Lite, and SD cards attached, not the bare FC board alone."
-    ],
     "sources_used": [
-      "/Users/fred/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-H7/hwdef.dat",
-      "/Users/fred/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Lectron-Pi5-H7/README.md",
-      "https://www.ozdisan.com/en/p/autopilot-systems-1005816/lectron-pi5-autopilot-1595027"
-    ],
-    "confidence": "medium",
-    "dimensions_mm": {
-      "length": 118.9,
-      "width": 67.1,
-      "height": 30.1
-    }
+      "data/boards/CSKY_AVEGA6X.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CSKY_AVEGA6X/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/CSKY_AVEGA6X/README.md",
+      "https://csky.space/avega6X",
+      "https://github.com/ArduPilot/ardupilot/pull/34826"
+    ]
   }
 }

@@ -44,7 +44,7 @@
     },
     "ethernet": false,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
     "bdshot": true,
     "adc_inputs": 2,
@@ -91,9 +91,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 6,
+          "name": "GPS",
+          "from_hwdef": true
         },
         "hint": "GPS2/Serial2"
       },

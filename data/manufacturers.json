@@ -15,6 +15,19 @@
       "ardupilot_partner": false
     },
     {
+      "id": "8ol robotics",
+      "aliases": [
+        "8ol robotics"
+      ],
+      "name": "8OL Robotics",
+      "website": "https://www.8olrobotics.com/",
+      "store_url": "https://shop.8olrobotics.com/",
+      "distributors_url": null,
+      "country": null,
+      "verified": true,
+      "ardupilot_partner": false
+    },
+    {
       "id": "accton iot",
       "aliases": [
         "accton iot"
@@ -91,6 +104,19 @@
       "country": "CN",
       "verified": true,
       "ardupilot_partner": true
+    },
+    {
+      "id": "aerostem technology",
+      "aliases": [
+        "aerostem technology"
+      ],
+      "name": "AeroStem Technology",
+      "website": "https://aerostemtechnology.com/",
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": true,
+      "ardupilot_partner": false
     },
     {
       "id": "aerotenna",
@@ -292,6 +318,19 @@
       "note": "Blog/brand site for their own FC products (e.g. B-CUBE F745 V2); also hosts documentation for the unrelated open-source PilotPi shield."
     },
     {
+      "id": "babylon aus",
+      "aliases": [
+        "babylon aus"
+      ],
+      "name": "BABYLON-AUS",
+      "website": "https://www.babylon-aus.com/",
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": true,
+      "ardupilot_partner": false
+    },
+    {
       "id": "beagleboard org",
       "aliases": [
         "beagleboard org"
@@ -355,6 +394,20 @@
       "country": "US",
       "verified": true,
       "ardupilot_partner": true
+    },
+    {
+      "id": "blueberry",
+      "aliases": [
+        "blueberry"
+      ],
+      "name": "BlueBerry",
+      "website": null,
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": false,
+      "ardupilot_partner": false,
+      "note": "Named in the hwdef README; no manufacturer website found."
     },
     {
       "id": "botlab dynamics",
@@ -450,6 +503,19 @@
       "ardupilot_partner": false
     },
     {
+      "id": "corp dclass",
+      "aliases": [
+        "corp dclass"
+      ],
+      "name": "Corp.DCLASS",
+      "website": "https://www.d-class.co.kr/",
+      "store_url": null,
+      "distributors_url": null,
+      "country": "KR",
+      "verified": true,
+      "ardupilot_partner": false
+    },
+    {
       "id": "corvon",
       "aliases": [
         "corvon"
@@ -461,6 +527,19 @@
       "country": null,
       "verified": true,
       "ardupilot_partner": true
+    },
+    {
+      "id": "csky",
+      "aliases": [
+        "csky"
+      ],
+      "name": "CSKY",
+      "website": "https://csky.space/",
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": true,
+      "ardupilot_partner": false
     },
     {
       "id": "cuav",
@@ -1256,6 +1335,19 @@
       "ardupilot_partner": false
     },
     {
+      "id": "nyxtronics",
+      "aliases": [
+        "nyxtronics"
+      ],
+      "name": "Nyxtronics",
+      "website": "https://nyxtronics.com/",
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": true,
+      "ardupilot_partner": false
+    },
+    {
       "id": "openpilot",
       "name": "OpenPilot",
       "aliases": [
@@ -1901,6 +1993,20 @@
       "country": "CN",
       "verified": true,
       "ardupilot_partner": false
+    },
+    {
+      "id": "zettatree",
+      "aliases": [
+        "zettatree"
+      ],
+      "name": "ZettaTree",
+      "website": null,
+      "store_url": null,
+      "distributors_url": null,
+      "country": null,
+      "verified": false,
+      "ardupilot_partner": false,
+      "note": "Named in the hwdef README; no manufacturer website found."
     }
   ]
 }

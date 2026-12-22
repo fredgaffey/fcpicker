@@ -1,0 +1,324 @@
+{
+  "slug": "SimpliflyNeo",
+  "name": "SimpliflyNeo",
+  "platform": "chibios",
+  "manufacturer": "SimpliFly",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 5,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "USART2",
+      "USART3"
+    ],
+    "i2c_count": 3,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C3"
+    ],
+    "spi_count": 2,
+    "spi_buses": [
+      "SPI3",
+      "SPI5"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 6,
+      "io": 8,
+      "total": 14
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 7,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PF6",
+        "rts": "PF8",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PB7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "SERIAL4.  On the SERIAL4/5 connector, which carries TX/RX only, so this"
+      },
+      {
+        "serial": 5,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "SERIAL5.  Brought out on both the FMU debug header and the SERIAL4/5"
+      },
+      {
+        "serial": 6,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 2,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI3/CS:SP3_CS1",
+      "chip_display": "BMI088"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "BMP388",
+      "bus": "I2C:0:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    },
+    {
+      "chip": "BMP581",
+      "bus": "I2C:0:0x47",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "BMM150",
+      "bus": "I2C:0:0x10",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SimpliflyNeo/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "SimpliFly",
+    "marketing_name": "Simplifly Neo",
+    "mcu_part": "STM32H753",
+    "imu_models": [
+      "BMI088"
+    ],
+    "baro_models": [
+      "BMP390",
+      "BMP581"
+    ],
+    "compass_models": [
+      "BMM150"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "uart_count": 5,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB",
+      "Micro SD",
+      "POWER (I2C INA2xx)",
+      "GPS with safety switch and buzzer",
+      "External SPI",
+      "External I2C",
+      "SBUS_IN/DSM, PPM_IN",
+      "ADC 3.3V/6.6V",
+      "FMU and IO debug"
+    ],
+    "pinout_notes": "FMUv6X / Pixhawk Autopilot Bus design with STM32F103 IOMCU. 14 PWM (8 IOMCU + 6 FMU). Single IMU. One barometer per board: BMP390, or BMP581 on later boards.",
+    "discrepancies": [
+      "Catalog MCU STM32H743xx is the ChibiOS build target; README and PR 34893 say the silicon is STM32H753.",
+      "Catalog lists BMP388 and BMP581 as two barometers; README and wiki PR 8199 say BMP390, replaced by BMP581 on later boards (alternates). BMP388 is the driver name.",
+      "robu.in product page returned 403 to this check; in wiki PR 8199 the author calls it live but out of stock and a reviewer reported it dead."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "BMI088",
+        "readme": "BMI088",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "BMP388+BMP581 drivers",
+        "readme": "BMP390, later BMP581",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "partial"
+      },
+      {
+        "field": "mcu",
+        "hwdef": "STM32H743xx",
+        "readme": "STM32H753",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "5 plus IOMCU link",
+        "readme": 5,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": 1,
+        "readme": 1,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/SimpliflyNeo.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SimpliflyNeo/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SimpliflyNeo/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SimpliflyNeo/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot/pull/34893",
+      "https://github.com/ArduPilot/ardupilot_wiki/pull/8199"
+    ]
+  }
+}

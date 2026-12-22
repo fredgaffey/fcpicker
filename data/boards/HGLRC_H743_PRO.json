@@ -1,0 +1,346 @@
+{
+  "slug": "HGLRC_H743_PRO",
+  "name": "HGLRC_H743_PRO",
+  "platform": "chibios",
+  "manufacturer": "HGLRC",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART1",
+      "USART2",
+      "USART3",
+      "UART4",
+      "UART5",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 1,
+    "i2c_buses": [
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3"
+    ],
+    "can_count": 0,
+    "can_buses": [],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 9,
+      "io": 0,
+      "total": 9
+    },
+    "ethernet": false,
+    "sdcard": false,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 2,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": "USART1 - VTX"
+      },
+      {
+        "serial": 2,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "USART2 - RC input (CRSF/ELRS)"
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": true
+        },
+        "hint": "USART3 - spare"
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PD1",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": true
+        },
+        "hint": "UART4 - RX only, on the HD VTX connector (R4)"
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": null,
+        "rx": "PB5",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "UART5 - RX-only telemetry"
+      },
+      {
+        "serial": 7,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": true
+        },
+        "hint": "UART7 - GPS"
+      },
+      {
+        "serial": 8,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "UART8 - spare"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "SPL06",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/HGLRC_H743_PRO/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "HGLRC",
+    "marketing_name": "HGLRC H743 12S 42688 FC",
+    "mcu_part": "STM32H743VI",
+    "imu_models": [
+      "ICM42688-P"
+    ],
+    "baro_models": [
+      "SPA06-003"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "16MB",
+    "has_sdcard": false,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 9.5,
+    "dimensions_mm": {
+      "length": 37.7,
+      "width": 37.7
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "mounting_hole_dia_mm": 3,
+    "voltage_cells": "4-12S",
+    "voltage_min_v": 12.4,
+    "voltage_max_v": 50.4,
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 2
+      },
+      {
+        "rail": "10V",
+        "volts": 10,
+        "amps": 2
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 0,
+    "notable_connectors": [
+      "USB-C",
+      "2x 8-pin ESC",
+      "digital VTX",
+      "receiver",
+      "GPS",
+      "2x camera inputs"
+    ],
+    "pinout_notes": "8 motor outputs plus LED pad (PWM9). UART4 and UART5 are RX only. I2C on GPS connector. Switchable camera input and 10V VTX rail.",
+    "discrepancies": [
+      "README says up to 12S input; Rotorama says 4-12S (12.4-50.4 V).",
+      "Catalog docs_url points at common-dakefpvh743pro, which is the DAKEFPV H743 Pro, a different maker's board.",
+      "Retail name is 'H743 12S 42688 FC'; the H743 PRO name comes from the firmware target (Rotorama links the two).",
+      "Catalog shows SERIAL2 default MAVLink2; hwdef and README say RC input."
+    ],
+    "confidence": "medium",
+    "sources_used": [
+      "data/boards/HGLRC_H743_PRO.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/HGLRC_H743_PRO/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/HGLRC_H743_PRO/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/HGLRC_H743_PRO/defaults.parm",
+      "https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-future-wiki-changes.rst",
+      "https://www.hglrc.com/collections/flight-controller",
+      "https://www.rotorama.com/product/hglrc-h743-12s-42688-fc",
+      "https://github.com/betaflight/config/pull/944",
+      "https://www.hglrc.com"
+    ],
+    "field_checks": [
+      {
+        "field": "imu_models",
+        "hwdef": "ICM42688",
+        "readme": "ICM42688-P",
+        "wiki": null,
+        "manufacturer": "ICM42688-P (retailer)",
+        "agree": "agree"
+      },
+      {
+        "field": "baro_models",
+        "hwdef": "SPL06",
+        "readme": "SPA06-003",
+        "wiki": null,
+        "manufacturer": "SPA06-003 (retailer)",
+        "agree": "agree"
+      },
+      {
+        "field": "blackbox_flash",
+        "hwdef": "dataflash",
+        "readme": "16MiB",
+        "wiki": null,
+        "manufacturer": "16MB (retailer)",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "7",
+        "readme": "7",
+        "wiki": null,
+        "manufacturer": "7 (retailer)",
+        "agree": "agree"
+      },
+      {
+        "field": "bec_outputs",
+        "hwdef": null,
+        "readme": "5V 2A, 10V 2A",
+        "wiki": null,
+        "manufacturer": "5V 2A, 10V 2A (retailer)",
+        "agree": "agree"
+      }
+    ]
+  }
+}

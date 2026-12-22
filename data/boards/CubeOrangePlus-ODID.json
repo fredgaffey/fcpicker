@@ -43,7 +43,7 @@
     },
     "ethernet": false,
     "sdcard": true,
-    "sbus_out": false,
+    "sbus_out": true,
     "iomcu": true,
     "bdshot": false,
     "adc_inputs": 8,
@@ -176,11 +176,25 @@
       "chip_display": "ICM42688"
     },
     {
+      "chip": "LSM6DSV",
+      "bus": "SPI:lsm6dsk320x_ext",
+      "variant": null,
+      "slot": "INSTANCE:0",
+      "chip_display": "LSM6DSK320X"
+    },
+    {
       "chip": "Invensensev3",
       "bus": "SPI:icm42688_ext2",
       "variant": null,
       "slot": "INSTANCE:1",
       "chip_display": "ICM42688_EXT2"
+    },
+    {
+      "chip": "LSM6DSV",
+      "bus": "SPI:lsm6dsk320x_ext2",
+      "variant": null,
+      "slot": "INSTANCE:1",
+      "chip_display": "LSM6DSK320X_EXT2"
     },
     {
       "chip": "Invensensev2",
@@ -202,6 +216,13 @@
       "variant": null,
       "slot": "INSTANCE:2",
       "chip_display": "ICM45686"
+    },
+    {
+      "chip": "LSM6DSV",
+      "bus": "SPI:lsm6dsk320x",
+      "variant": null,
+      "slot": "INSTANCE:2",
+      "chip_display": "LSM6DSK320X"
     },
     {
       "chip": "Invensensev2",

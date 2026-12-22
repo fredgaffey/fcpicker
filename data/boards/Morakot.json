@@ -35,9 +35,9 @@
     "canfd": false,
     "usb_count": 1,
     "pwm": {
-      "fmu": 9,
+      "fmu": 10,
       "io": 0,
-      "total": 9
+      "total": 10
     },
     "ethernet": true,
     "sdcard": true,
@@ -122,7 +122,7 @@
         "protocol": {
           "id": 5,
           "name": "GPS",
-          "from_hwdef": true
+          "from_hwdef": false
         },
         "hint": "UART5 (GPS)"
       },
@@ -168,9 +168,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": -1,
-          "name": "None",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "UART8 (RC)"
       }
@@ -197,19 +197,19 @@
       "variant": null,
       "slot": null,
       "chip_display": null
+    },
+    {
+      "chip": "BMP581",
+      "bus": "I2C:0:0x46",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
     }
   ],
   "compasses": [
     {
       "chip": "IIS2MDC",
       "bus": "I2C:0:0x1E",
-      "variant": null,
-      "slot": null,
-      "chip_display": null
-    },
-    {
-      "chip": "QMC5883L",
-      "bus": "I2C:0:0xd",
       "variant": null,
       "slot": null,
       "chip_display": null

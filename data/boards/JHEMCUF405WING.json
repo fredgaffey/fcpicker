@@ -70,9 +70,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "USART1 (ELRS)"
       },
@@ -196,8 +196,8 @@
     "tracker",
     "blimp"
   ],
-  "docs_url": "https://ardupilot.org/copter/docs/common-speedybeef405wing.html",
-  "repo_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/JHEMCUF405WING/Readme.md",
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/JHEMCUF405WING/Readme.md",
+  "repo_url": null,
   "manual": {
     "status": "not_started",
     "manufacturer": null,

@@ -71,9 +71,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
         },
         "hint": "USART1 (RX/SBUS)"
       },
@@ -87,9 +87,9 @@
         "cts": null,
         "inverted": false,
         "protocol": {
-          "id": 2,
-          "name": "MAVLink2",
-          "from_hwdef": false
+          "id": 44,
+          "name": "IRC Tramp",
+          "from_hwdef": true
         },
         "hint": "USART2 (VTX)"
       },

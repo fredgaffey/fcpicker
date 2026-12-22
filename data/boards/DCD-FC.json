@@ -1,0 +1,358 @@
+{
+  "slug": "DCD-FC",
+  "name": "DCD-FC",
+  "platform": "chibios",
+  "manufacturer": "Corp.DCLASS",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 6,
+    "uart_buses": [
+      "UART7",
+      "UART5",
+      "USART1",
+      "UART8",
+      "USART2",
+      "USART3"
+    ],
+    "i2c_count": 3,
+    "i2c_buses": [
+      "I2C4",
+      "I2C1",
+      "I2C2"
+    ],
+    "spi_count": 2,
+    "spi_buses": [
+      "SPI1",
+      "SPI2"
+    ],
+    "can_count": 0,
+    "can_buses": [],
+    "canfd": false,
+    "usb_count": 2,
+    "pwm": {
+      "fmu": 8,
+      "io": 8,
+      "total": 16
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": true,
+    "iomcu": true,
+    "bdshot": true,
+    "adc_inputs": 3,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": "PE9",
+        "cts": "PE10",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem1"
+      },
+      {
+        "serial": 2,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PC12",
+        "rx": "PD2",
+        "rts": "PC8",
+        "cts": "PC9",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "telem2"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PB6",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS1"
+      },
+      {
+        "serial": 4,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "GPS2"
+      },
+      {
+        "serial": 5,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PA3",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "uart2 telem3"
+      },
+      {
+        "serial": 6,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": false
+        },
+        "hint": "debug uart"
+      },
+      {
+        "serial": 7,
+        "device": "OTG2",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": true
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 2,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI1/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "BMI088",
+      "bus": "SPI:bmi088_a",
+      "variant": null,
+      "slot": "SPI1/CS:BMI088_A_CS",
+      "chip_display": "BMI088"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "MS5611",
+      "bus": "I2C:0:0x77",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IST8310",
+      "bus": "I2C:0:0x0C",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DCD-FC/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Corp.DCLASS",
+    "marketing_name": "DCD FC",
+    "mcu_part": "STM32H743IIT6",
+    "imu_models": [
+      "BMI088",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "MS5611"
+    ],
+    "compass_models": [
+      "IST8310"
+    ],
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": false,
+    "weight_g": 103,
+    "dimensions_mm": {
+      "length": 126,
+      "width": 84,
+      "height": 13
+    },
+    "voltage_max_v": 25.2,
+    "voltage_cells": "3-6S",
+    "bec_outputs": [
+      {
+        "rail": "Peripheral 5V (shared, incl. FC)",
+        "volts": 5,
+        "amps": 1.5
+      },
+      {
+        "rail": "Servo rail 5V",
+        "volts": 5,
+        "amps": 1.5
+      }
+    ],
+    "can_count": 0,
+    "notable_connectors": [
+      "Battery input and 4 ESC power pads",
+      "GPS1",
+      "GPS2",
+      "TLM1",
+      "TLM2",
+      "TLM3",
+      "I2C",
+      "S.B (SBUS in/RSSI)",
+      "S.OUT",
+      "FUUP/IOUP SWD"
+    ],
+    "pinout_notes": "Integrated power distribution. 8 IO + 8 FMU PWM. No external CAN or PPM. Weight and size include the enclosure; the 72 x 114 mm holes are for enclosure assembly, not mounting.",
+    "discrepancies": [
+      "The catalog counts 6 UARTs including USART3, but the README and the manufacturer's reference say USART3 (SERIAL6) is not pinned out, leaving 5 usable UARTs."
+    ],
+    "confidence": "high",
+    "field_checks": [
+      {
+        "field": "mcu_part",
+        "hwdef": "STM32H743xx",
+        "readme": "STM32H743IIT6",
+        "wiki": null,
+        "manufacturer": "STM32H743",
+        "agree": "agree"
+      },
+      {
+        "field": "imu_models",
+        "hwdef": "ICM42688 + BMI088",
+        "readme": "BMI088 + ICM-42688-P",
+        "wiki": null,
+        "manufacturer": "same",
+        "agree": "agree"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": "6 configured",
+        "readme": "5 pinned out + USART3 not pinned out",
+        "wiki": null,
+        "manufacturer": "same as README",
+        "agree": "partial"
+      },
+      {
+        "field": "can_count",
+        "hwdef": "0",
+        "readme": "0",
+        "wiki": null,
+        "manufacturer": "none",
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": "103 with enclosure",
+        "wiki": null,
+        "manufacturer": "103 with enclosure",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/DCD-FC.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DCD-FC/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DCD-FC/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DCD-FC/images/product_photo.webp",
+      "https://www.d-class.co.kr/",
+      "https://github.com/LeeWonseok-kr/DCD-FC",
+      "https://raw.githubusercontent.com/LeeWonseok-kr/DCD-FC/main/docs/REFERENCE_EN.md"
+    ]
+  }
+}

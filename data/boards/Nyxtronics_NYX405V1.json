@@ -1,0 +1,315 @@
+{
+  "slug": "Nyxtronics_NYX405V1",
+  "name": "Nyxtronics_NYX405V1",
+  "platform": "chibios",
+  "manufacturer": "Nyxtronics",
+  "mcu": {
+    "family": "STM32F4xx",
+    "part": "STM32F405xx"
+  },
+  "flash_kb": 1024,
+  "io": {
+    "uart_count": 5,
+    "uart_buses": [
+      "USART1",
+      "USART3",
+      "UART4",
+      "UART5",
+      "USART6"
+    ],
+    "i2c_count": 1,
+    "i2c_buses": [
+      "I2C1"
+    ],
+    "spi_count": 3,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3"
+    ],
+    "can_count": 0,
+    "can_buses": [],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 6,
+      "io": 0,
+      "total": 6
+    },
+    "ethernet": false,
+    "sdcard": false,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 3,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": -1,
+          "name": "None",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 3,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PB10",
+        "rx": "PB11",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": null
+      },
+      {
+        "serial": 4,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 5,
+        "device": "UART5",
+        "usb": false,
+        "tx": null,
+        "rx": "PD2",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "UART5 (RX only, TX pin PC12 used by SPI3)"
+      },
+      {
+        "serial": 6,
+        "device": "USART6",
+        "usb": false,
+        "tx": "PC6",
+        "rx": "PC7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": null
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:imu1",
+      "variant": null,
+      "slot": "SPI1/CS:GYRO1_CS",
+      "chip_display": "IMU1"
+    },
+    {
+      "chip": "BMI270",
+      "bus": "SPI:bmi270",
+      "variant": null,
+      "slot": "SPI1/CS:GYRO1_CS",
+      "chip_display": "BMI270"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "DPS310",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Nyxtronics_NYX405V1/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Nyxtronics",
+    "marketing_name": "Nyxtronics F405 V1 (NYX405V1)",
+    "mcu_part": "STM32F405",
+    "imu_models": [
+      "ICM-42688-P",
+      "BMI270"
+    ],
+    "baro_models": [
+      "DPS368"
+    ],
+    "compass_models": [],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "W25Q256JV (32MB)",
+    "has_sdcard": false,
+    "has_baro": true,
+    "has_osd": true,
+    "weight_g": 8.4,
+    "dimensions_mm": {
+      "length": 37,
+      "width": 37,
+      "height": 8
+    },
+    "voltage_min_v": 5.5,
+    "voltage_max_v": 33.6,
+    "voltage_cells": "2-8S",
+    "bec_outputs": [
+      {
+        "rail": "12V switchable",
+        "volts": 12,
+        "amps": 3
+      },
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      }
+    ],
+    "uart_count": 5,
+    "can_count": 0,
+    "notable_connectors": [
+      "USB-C",
+      "ESC connector",
+      "HD VTX connector (JST-SH)",
+      "SWD pads"
+    ],
+    "pinout_notes": "IMU is ICM-42688-P or BMI270 (one fitted). UART5 is RX only (ESC telemetry). SBUS goes through an onboard inverter on the HD VTX connector. 6 PWM including LED strip pad.",
+    "discrepancies": [
+      "Catalog lists two IMUs, but both share chip select GYRO1_CS; README and PR 34897 say ICM-42688-P or BMI270, so one IMU is fitted.",
+      "Catalog shows the first IMU as 'IMU1' (SPI device alias); the part is ICM-42688-P.",
+      "Catalog baro DPS310 is the driver name; README and PR say DPS368.",
+      "Nyxtronics site calls the board F405 V1, sold in 6S and 8S versions; README says one 2S-8S input. The site gives no specs, so weight, size and power figures rest on the vendor-written README alone."
+    ],
+    "confidence": "medium",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "two on one CS",
+        "readme": "ICM-42688-P or BMI270",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "DPS310 driver",
+        "readme": "DPS368",
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": 5,
+        "readme": 5,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": 0,
+        "readme": null,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "agree"
+      },
+      {
+        "field": "weight_g",
+        "hwdef": null,
+        "readme": 8.4,
+        "wiki": null,
+        "manufacturer": null,
+        "agree": "unknown"
+      }
+    ],
+    "sources_used": [
+      "data/boards/Nyxtronics_NYX405V1.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Nyxtronics_NYX405V1/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Nyxtronics_NYX405V1/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Nyxtronics_NYX405V1/defaults.parm",
+      "https://nyxtronics.com/",
+      "https://nyxtronics.com/fc-esc/",
+      "https://github.com/ArduPilot/ardupilot/pull/34897"
+    ]
+  }
+}

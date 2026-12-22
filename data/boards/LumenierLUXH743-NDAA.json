@@ -1,0 +1,372 @@
+{
+  "slug": "LumenierLUXH743-NDAA",
+  "name": "LumenierLUXH743-NDAA",
+  "platform": "chibios",
+  "manufacturer": "Lumenier",
+  "mcu": {
+    "family": "STM32H7xx",
+    "part": "STM32H743xx"
+  },
+  "flash_kb": 2048,
+  "io": {
+    "uart_count": 7,
+    "uart_buses": [
+      "USART2",
+      "USART3",
+      "USART1",
+      "UART5",
+      "UART4",
+      "UART7",
+      "UART8"
+    ],
+    "i2c_count": 2,
+    "i2c_buses": [
+      "I2C1",
+      "I2C4"
+    ],
+    "spi_count": 5,
+    "spi_buses": [
+      "SPI1",
+      "SPI2",
+      "SPI3",
+      "SPI4",
+      "SPI6"
+    ],
+    "can_count": 1,
+    "can_buses": [
+      "CAN1"
+    ],
+    "canfd": false,
+    "usb_count": 1,
+    "pwm": {
+      "fmu": 13,
+      "io": 0,
+      "total": 13
+    },
+    "ethernet": false,
+    "sdcard": true,
+    "sbus_out": false,
+    "iomcu": false,
+    "bdshot": true,
+    "adc_inputs": 4,
+    "serial_ports": [
+      {
+        "serial": 0,
+        "device": "OTG1",
+        "usb": true,
+        "tx": null,
+        "rx": null,
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": null
+      },
+      {
+        "serial": 1,
+        "device": "USART2",
+        "usb": false,
+        "tx": "PD5",
+        "rx": "PD6",
+        "rts": "PD4",
+        "cts": "PD3",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART2 for SERIAL1 (telem1), with flow control"
+      },
+      {
+        "serial": 2,
+        "device": "USART3",
+        "usb": false,
+        "tx": "PD8",
+        "rx": "PD9",
+        "rts": "PB14",
+        "cts": "PD11",
+        "inverted": false,
+        "protocol": {
+          "id": 2,
+          "name": "MAVLink2",
+          "from_hwdef": false
+        },
+        "hint": "USART3 for SERIAL2 (telem2), with flow control"
+      },
+      {
+        "serial": 3,
+        "device": "USART1",
+        "usb": false,
+        "tx": "PA9",
+        "rx": "PA10",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "USART1 for SERIAL3 (GPS1 by default)"
+      },
+      {
+        "serial": 4,
+        "device": "UART5",
+        "usb": false,
+        "tx": "PB13",
+        "rx": "PB12",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 5,
+          "name": "GPS",
+          "from_hwdef": false
+        },
+        "hint": "UART5 for SERIAL4 (GPS2 by default)"
+      },
+      {
+        "serial": 5,
+        "device": "UART4",
+        "usb": false,
+        "tx": "PA0",
+        "rx": "PA1",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 42,
+          "name": "MSP DisplayPort",
+          "from_hwdef": true
+        },
+        "hint": "UART4 for SERIAL5, MSP DisplayPort by default"
+      },
+      {
+        "serial": 6,
+        "device": "UART7",
+        "usb": false,
+        "tx": "PE8",
+        "rx": "PE7",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 23,
+          "name": "RC input",
+          "from_hwdef": true
+        },
+        "hint": "UART7 for SERIAL6, RC input by default"
+      },
+      {
+        "serial": 7,
+        "device": "UART8",
+        "usb": false,
+        "tx": "PE1",
+        "rx": "PE0",
+        "rts": null,
+        "cts": null,
+        "inverted": false,
+        "protocol": {
+          "id": 16,
+          "name": "ESC telemetry",
+          "from_hwdef": true
+        },
+        "hint": "UART8 for SERIAL7, ESC telemetry by default"
+      }
+    ]
+  },
+  "bdshot_target": null,
+  "power": {
+    "monitor_inputs": 1,
+    "bec": []
+  },
+  "imus": [
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm42688",
+      "variant": null,
+      "slot": "SPI6/CS:ICM42688_CS",
+      "chip_display": "ICM42688"
+    },
+    {
+      "chip": "Invensensev3",
+      "bus": "SPI:icm45686",
+      "variant": null,
+      "slot": "SPI3/CS:ICM45686_CS",
+      "chip_display": "ICM45686"
+    }
+  ],
+  "baros": [
+    {
+      "chip": "DPS310",
+      "bus": "I2C:0:0x76",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "compasses": [
+    {
+      "chip": "IIS2MDC",
+      "bus": "I2C:0:0x1E",
+      "variant": null,
+      "slot": null,
+      "chip_display": null
+    }
+  ],
+  "firmware_support": [
+    {
+      "firmware": "ardupilot",
+      "maturity": "official"
+    }
+  ],
+  "vehicles": [
+    "copter",
+    "plane",
+    "rover",
+    "sub",
+    "tracker",
+    "blimp"
+  ],
+  "docs_url": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/LumenierLUXH743-NDAA/README.md",
+  "repo_url": null,
+  "manual": {
+    "status": "not_started",
+    "manufacturer": null,
+    "form_factor": null,
+    "mounting": null,
+    "assembly": null,
+    "dimensions_mm": null,
+    "weight_g": null,
+    "connectors": [],
+    "images": [],
+    "ardupilot_repo_url": null,
+    "discontinued": false,
+    "imu_count": null,
+    "variants": [],
+    "documents": [],
+    "notes": null
+  },
+  "ai": {
+    "source": "web+hwdef+README cross-check 2026-12-22",
+    "manufacturer": "Lumenier",
+    "marketing_name": "Lumenier LUX H743 Flight Controller - NDAA",
+    "mcu_part": "STM32H743",
+    "imu_models": [
+      "ICM-45686",
+      "ICM-42688-P"
+    ],
+    "baro_models": [
+      "DPS368"
+    ],
+    "compass_models": [
+      "LIS2MDL"
+    ],
+    "osd_chip": "AT7456E",
+    "blackbox_flash": "128Mbit (W25Q128JV), not used by ArduPilot",
+    "has_sdcard": true,
+    "has_baro": true,
+    "has_osd": true,
+    "dimensions_mm": {
+      "length": 37.5,
+      "width": 37.5
+    },
+    "mounting_pattern_mm": "30.5x30.5",
+    "voltage_cells": "3-8S",
+    "bec_outputs": [
+      {
+        "rail": "5V",
+        "volts": 5,
+        "amps": 3
+      },
+      {
+        "rail": "10V VTX",
+        "volts": 10,
+        "amps": 3
+      }
+    ],
+    "uart_count": 7,
+    "can_count": 1,
+    "notable_connectors": [
+      "USB-C",
+      "microSD",
+      "2x ESC connectors (JST GH)",
+      "Telem1/Telem2 with flow control",
+      "GPS+I2C4",
+      "CAN (built-in 120 ohm)"
+    ],
+    "pinout_notes": "12 PWM plus WS2812 LED output; UART7 RC input, UART4 DisplayPort, UART8 ESC telemetry. 12S is voltage sensing only, via solder jumper.",
+    "discrepancies": [
+      "Catalog baro DPS310 is the driver name; Lumenier product page, manual and README say DPS368.",
+      "Catalog compass IIS2MDC is the driver name; Lumenier product page, manual and README say LIS2MDL.",
+      "Lumenier manual says the buzzer output is Betaflight/INAV only; hwdef and README enable it on GPIO 80 for ArduPilot.",
+      "Manual lists SERIAL5 (UART4) as spare; hwdef and README default it to MSP DisplayPort.",
+      "No weight found: not on the Lumenier page or manual; GetFPV returned 403 and RaceDayQuads 429."
+    ],
+    "confidence": "high",
+    "field_checks": [
+      {
+        "field": "imu",
+        "hwdef": "ICM45686+ICM42688",
+        "readme": "ICM-45686+ICM-42688-P",
+        "wiki": null,
+        "manufacturer": "same",
+        "agree": "agree"
+      },
+      {
+        "field": "baro",
+        "hwdef": "DPS310 driver",
+        "readme": "DPS368",
+        "wiki": null,
+        "manufacturer": "DPS368",
+        "agree": "partial"
+      },
+      {
+        "field": "compass",
+        "hwdef": "IIS2MDC driver",
+        "readme": "LIS2MDL",
+        "wiki": null,
+        "manufacturer": "LIS2MDL",
+        "agree": "partial"
+      },
+      {
+        "field": "uart_count",
+        "hwdef": 7,
+        "readme": 7,
+        "wiki": null,
+        "manufacturer": 7,
+        "agree": "agree"
+      },
+      {
+        "field": "can_count",
+        "hwdef": 1,
+        "readme": 1,
+        "wiki": null,
+        "manufacturer": 1,
+        "agree": "agree"
+      },
+      {
+        "field": "pwm",
+        "hwdef": 13,
+        "readme": "12+LED",
+        "wiki": null,
+        "manufacturer": "12+LED",
+        "agree": "agree"
+      }
+    ],
+    "sources_used": [
+      "data/boards/LumenierLUXH743-NDAA.json",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/LumenierLUXH743-NDAA/README.md",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/LumenierLUXH743-NDAA/hwdef.dat",
+      "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/LumenierLUXH743-NDAA/defaults.parm",
+      "https://www.lumenier.com/products/lumenier-lux-h743-flight-controller-ndaa",
+      "https://lumenier-1.gitbook.io/lumenier-lux-h743-ndaa-manual/",
+      "https://www.lumenier.com/"
+    ]
+  }
+}
